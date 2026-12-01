@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Quick Order App</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 110px; }
+
+    header {
+      background: #111111;
+      color: #ffffff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { font-size: 18px; font-weight: 700; }
+    .mode-btn {
+      background: #27272a;
+      color: #ffffff;
+      border: 1px solid #3f3f46;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-title { font-size: 16px; font-weight: 600; }
+    .item-price { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .badge-out {
+      display: inline-block;
+      background: #fee2e2;
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 700; }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    label { font-size: 13px; font-weight: 600; color: #333; }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: var(--accent-dark); }
+
+    .secondary-btn {
+      background: #f3f4f6;
+      color: #111;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111111;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 25;
+    }
+
+    .error-text { color: var(--danger); font-size: 13px; margin-bottom: 8px; font-weight: 600; }
+    .staff-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="appTitle">Order App</h1>
+    <button class="mode-btn" id="togglePanelBtn" type="button">Staff Panel</button>
+  </header>
+
+  <!-- CUSTOMER PANEL -->
+  <main class="container" id="customerPanel">
+    <div id="menuList"></div>
+
+    <div class="card">
+      <h2 style="font-size:16px; margin-bottom:10px;">Order Details</h2>
+      <label for="customerName">Your Name (Optional)</label>
+      <input id="customerName" type="text" placeholder="Enter your name" />
+
+      <label for="customerNote">Address / Note (Optional)</label>
+      <textarea id="customerNote" rows="2" placeholder="Delivery note, instructions, or table/location"></textarea>
+
+      <div id="orderError" class="error-text hidden"></div>
+      <button id="whatsappOrderBtn" class="primary-btn" type="button">Send Order on WhatsApp</button>
+    </div>
+  </main>
+
+  <!-- STAFF LOGIN -->
+  <section class="container hidden" id="staffLoginPanel">
+    <div class="card">
+      <h2 style="font-size:17px; margin-bottom:8px;">Staff Login</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Enter staff PIN to manage items and WhatsApp number.</p>
+      <label for="staffPinInput">Staff PIN</label>
+      <input id="staffPinInput" type="password" inputmode="numeric" placeholder="Enter PIN" />
+      <div id="pinError" class="error-text hidden">Incorrect PIN. Please try again.</div>
+      <button id="unlockStaffBtn" class="primary-btn" type="button">Unlock Staff Panel</button>
+    </div>
+  </section>
+
+  <!-- STAFF PANEL -->
+  <section class="container hidden" id="staffDashboard">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="font-size:17px;">Staff Settings</h2>
+        <button id="lockStaffBtn" class="secondary-btn" type="button">Lock</button>
+      </div>
+
+      <label for="whatsappNumberInput">WhatsApp Number (Country code + number, no + or spaces)</label>
+      <input id="whatsappNumberInput" type="tel" placeholder="e.g. 923001234567" />
+      <button id="saveWhatsappBtn" class="secondary-btn" type="button">Save WhatsApp Number</button>
+      <span id="savedMsg" style="font-size:12px; color:var(--accent-dark); margin-left:8px;"></span>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:17px; margin-bottom:10px;">Add New Item</h2>
+      <label for="newItemName">Item Name</label>
+      <input id="newItemName" type="text" placeholder="e.g. Special Combo" />
+
+      <label for="newItemPrice">Price</label>
+      <input id="newItemPrice" type="number" min="1" step="1" placeholder="e.g. 500" />
+
+      <button id="addItemBtn" class="primary-btn" type="button">Add Item</button>
+    </div>
+
+    <div id="staffItemList"></div>
+  </section>
+
+  <div class="cart-bar" id="cartBar">
+    <div>
+      <div id="cartCount" style="font-size:13px; color:#d4d4d8;">0 items</div>
+      <div id="cartTotal" style="font-size:17px; font-weight:700;">Total: 0</div>
+    </div>
+    <button id="clearCartBtn" class="mode-btn" type="button">Clear</button>
+  </div>
+
+  <script>
+    // Change this PIN before publishing your app
+    const STAFF_PIN = "1234";
+    const STORAGE_KEY = "pwa_order_app_state_v1";
+
+    const defaultState = {
+      whatsappNumber: "923001234567",
+      items: [
+        { id: "item-1", name: "Classic Item A", price: 250, available: true },
+        { id: "item-2", name: "Special Item B", price: 400, available: true },
+        { id: "item-3", name: "Combo Meal C", price: 650, available: true }
+      ],
+      cart: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          whatsappNumber: String(parsed.whatsappNumber || defaultState.whatsappNumber).replace(/\D/g, ""),
+          items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : structuredClone(defaultState.items),
+          cart: parsed.cart && typeof parsed.cart === "object" ? parsed.cart : {}
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let isStaffUnlocked = false;
+    let activeView = "customer"; // "customer" | "staff"
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function sanitizeQty(qty) {
+      const n = Number(qty);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return Math.floor(n);
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalAmount = 0;
+      const lines = [];
+
+      for (const item of state.items) {
+        const qty = sanitizeQty(state.cart[item.id]);
+        if (!item.available && qty > 0) {
+          delete state.cart[item.id];
+          continue;
+        }
+        if (qty > 0 && item.available) {
+          const lineTotal = qty * Number(item.price);
+          totalQty += qty;
+          totalAmount += lineTotal;
+          lines.push(`• ${item.name} x${qty} = ${lineTotal}`);
+        }
+      }
+      return { totalQty, totalAmount, lines };
+    }
+
+    function updateQty(itemId, delta) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item || !item.available) return;
+      const current = sanitizeQty(state.cart[itemId]);
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete state.cart[itemId];
+      } else {
+        state.cart[itemId] = next;
+      }
+      saveState();
+      render();
+    }
+
+    function renderCustomerMenu() {
+      const menuEl = document.getElementById("menuList");
+      menuEl.innerHTML = "";
+
+      for (const item of state.items) {
+        const qty = item.available ? sanitizeQty(state.cart[item.id]) : 0;
+        const card = document.createElement("div");
+        card.className = "card item-row";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "item-title";
+        title.textContent = item.name;
+
+        if (!item.available) {
+          const badge = document.createElement("span");
+          badge.className = "badge-out";
+          badge.textContent = "Sold Out";
+          title.appendChild(badge);
+        }
+
+        const price = document.createElement("div");
+        price.className = "item-price";
+        price.textContent = `Price: ${item.price}`;
+
+        info.appendChild(title);
+        info.appendChild(price);
+
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.className = "qty-btn";
+        minusBtn.type = "button";
+        minusBtn.textContent = "−";
+        minusBtn.disabled = !item.available || qty === 0;
+        minusBtn.addEventListener("click", () => updateQty(item.id, -1));
+
+        const qtySpan = document.createElement("span");
+        qtySpan.className = "qty-val";
+        qtySpan.textContent = String(qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.className = "qty-btn";
+        plusBtn.type = "button";
+        plusBtn.textContent = "+";
+        plusBtn.disabled = !item.available;
+        plusBtn.addEventListener("click", () => updateQty(item.id, 1));
+
+        controls.appendChild(minusBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(plusBtn);
+
+        card.appendChild(info);
+        card.appendChild(controls);
+        menuEl.appendChild(card);
+      }
+    }
+
+    function renderStaffItems() {
+      const listEl = document.getElementById("staffItemList");
+      listEl.innerHTML = "";
+
+      for (const item of state.items) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "item-row";
+
+        const left = document.createElement("div");
+        const nameEl = document.createElement("div");
+        nameEl.className = "item-title";
+        nameEl.textContent = item.name;
+
+        const priceEl = document.createElement("div");
+        priceEl.className = "item-price";
+        priceEl.textContent = `Current Price: ${item.price} | Status: ${item.available ? "Available" : "Sold Out"}`;
+
+        left.appendChild(nameEl);
+        left.appendChild(priceEl);
+        top.appendChild(left);
+
+        const actions = document.createElement("div");
+        actions.className = "staff-grid";
+
+        const toggleAvailBtn = document.createElement("button");
+        toggleAvailBtn.className = "secondary-btn";
+        toggleAvailBtn.type = "button";
+        toggleAvailBtn.textContent = item.available ? "Mark Sold Out" : "Mark Available";
+        toggleAvailBtn.addEventListener("click", () => {
+          item.available = !item.available;
+          if (!item.available) delete state.cart[item.id];
+          saveState();
+          render();
+        });
+
+        const editPriceBtn = document.createElement("button");
+        editPriceBtn.className = "secondary-btn";
+        editPriceBtn.type = "button";
+        editPriceBtn.textContent = "Change Price";
+        editPriceBtn.addEventListener("click", () => {
+          const input = prompt(`New price for ${item.name}:`, String(item.price));
+          if (input === null) return;
+          const num = Number(input);
+          if (!Number.isFinite(num) || num <= 0) {
+            alert("Please enter a valid price greater than 0.");
+            return;
+          }
+          item.price = Math.round(num);
+          saveState();
+          render();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger-btn";
+        delBtn.type = "button";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          if (state.items.length <= 1) {
+            alert("Keep at least one item in the menu.");
+            return;
+          }
+          state.items = state.items.filter(i => i.id !== item.id);
+          delete state.cart[item.id];
+          saveState();
+          render();
+        });
+
+        actions.appendChild(toggleAvailBtn);
+        actions.appendChild(editPriceBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(top);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      }
+    }
+
+    function renderCartBar() {
+      const { totalQty, totalAmount } = getCartSummary();
+      document.getElementById("cartCount").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+      document.getElementById("cartTotal").textContent = `Total: ${totalAmount}`;
+    }
+
+    function renderViews() {
+      const customerPanel = document.getElementById("customerPanel");
+      const staffLoginPanel = document.getElementById("staffLoginPanel");
+      const staffDashboard = document.getElementById("staffDashboard");
+      const toggleBtn = document.getElementById("togglePanelBtn");
+      const cartBar = document.getElementById("cartBar");
+
+      if (activeView === "customer") {
+        customerPanel.classList.remove("hidden");
+        staffLoginPanel.classList.add("hidden");
+        staffDashboard.classList.add("hidden");
+        cartBar.classList.remove("hidden");
+        toggleBtn.textContent = "Staff Panel";
+      } else {
+        customerPanel.classList.add("hidden");
+        cartBar.classList.add("hidden");
+        toggleBtn.textContent = "Customer View";
+        if (isStaffUnlocked) {
+          staffLoginPanel.classList.add("hidden");
+          staffDashboard.classList.remove("hidden");
+          document.getElementById("whatsappNumberInput").value = state.whatsappNumber;
+        } else {
+          staffLoginPanel.classList.remove("hidden");
+          staffDashboard.classList.add("hidden");
+        }
+      }
+    }
+
+    function render() {
+      renderViews();
+      renderCustomerMenu();
+      renderStaffItems();
+      renderCartBar();
+    }
+
+    // Event listeners
+    document.getElementById("togglePanelBtn").addEventListener("click", () => {
+      activeView = activeView === "customer" ? "staff" : "customer";
+      document.getElementById("pinError").classList.add("hidden");
+      render();
+    });
+
+    document.getElementById("unlockStaffBtn").addEventListener("click", () => {
+      const entered = document.getElementById("staffPinInput").value.trim();
+      if (entered === STAFF_PIN) {
+        isStaffUnlocked = true;
+        document.getElementById("staffPinInput").value = "";
+        document.getElementById("pinError").classList.add("hidden");
+        render();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("lockStaffBtn").addEventListener("click", () => {
+      isStaffUnlocked = false;
+      activeView = "customer";
+      render();
+    });
+
+    document.getElementById("saveWhatsappBtn").addEventListener("click", () => {
+      const cleaned = document.getElementById("whatsappNumberInput").value.replace(/\D/g, "");
+      if (cleaned.length < 8) {
+        alert("Enter a valid WhatsApp number with country code (digits only).");
+        return;
+      }
+      state.whatsappNumber = cleaned;
+      saveState();
+      const msg = document.getElementById("savedMsg");
+      msg.textContent = "Saved";
+      setTimeout(() => { msg.textContent = ""; }, 2000);
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("newItemName");
+      const priceInput = document.getElementById("newItemPrice");
+      const name = nameInput.value.trim();
+      const price = Number(priceInput.value);
+
+      if (!name || !Number.isFinite(price) || price <= 0) {
+        alert("Please enter a valid item name and price greater than 0.");
+        return;
+      }
+
+      state.items.push({
+        id: "item-" + Date.now(),
+        name,
+        price: Math.round(price),
+        available: true
+      });
+      nameInput.value = "";
+      priceInput.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.cart = {};
+      saveState();
+      render();
+    });
+
+    document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
+      const errorEl = document.getElementById("orderError");
+      const { totalQty, totalAmount, lines } = getCartSummary();
+
+      if (totalQty === 0) {
+        errorEl.textContent = "Please add at least one item before sending an order.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      const phone = state.whatsappNumber.replace(/\D/g, "");
+      if (phone.length < 8) {
+        errorEl.textContent = "WhatsApp number is not configured in Staff Panel.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerNote = document.getElementById("customerNote").value.trim();
+
+      const parts = [
+        "*New Order*",
+        ...lines,
+        `*Total: ${totalAmount}*`
+      ];
+      if (customerName) parts.push(`Customer: ${customerName}`);
+      if (customerNote) parts.push(`Note: ${customerNote}`);
+
+      const message = encodeURIComponent(parts.join("\n"));
+      const url = `https://wa.me/${phone}?text=${message}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Register Service Worker over HTTPS
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
