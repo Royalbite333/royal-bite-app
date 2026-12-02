@@ -4,15 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0b0b" />
-  <title>Bite — Order & Rewards</title>
-  <link rel="manifest" href="manifest.json" />
+  <title>Royal Bite — Order & Rewards</title>
   <style>
     :root {
-      --bg-img: url("00646790-2AE6-4E5C-B823-A81C259A963F.png");
-      --logo-img: url("4FFBC104-F1EA-4F6C-A8A0-5DA02C23AD75.png");
+      --bg-img: url("royal-bite-bg.jpg");
       --overlay: rgba(10, 10, 10, 0.56);
-      --glass: rgba(18, 18, 18, 0.52);
-      --glass-dark: rgba(24, 24, 24, 0.85);
+      --glass: rgba(18, 18, 18, 0.54);
+      --glass-dark: rgba(24, 24, 24, 0.86);
       --border: rgba(255, 255, 255, 0.16);
       --accent-border: rgba(245, 158, 11, 0.65);
       --text: #ffffff;
@@ -25,7 +23,7 @@
 
     body[data-theme="bbq-crimson"] {
       --overlay: rgba(18, 6, 6, 0.62);
-      --glass: rgba(34, 12, 12, 0.56);
+      --glass: rgba(34, 12, 12, 0.58);
       --glass-dark: rgba(46, 16, 16, 0.88);
       --accent-border: rgba(239, 68, 68, 0.7);
       --accent: #ef4444;
@@ -34,7 +32,7 @@
 
     body[data-theme="mono-pro"] {
       --overlay: rgba(8, 8, 8, 0.65);
-      --glass: rgba(18, 18, 18, 0.56);
+      --glass: rgba(18, 18, 18, 0.58);
       --glass-dark: rgba(26, 26, 26, 0.88);
       --accent-border: rgba(255, 255, 255, 0.5);
       --accent: #ffffff;
@@ -49,7 +47,8 @@
       background-color: #0b0b0b;
       background-image:
         linear-gradient(var(--overlay), var(--overlay)),
-        var(--bg-img);
+        var(--bg-img),
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.22), transparent 60%);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -60,31 +59,22 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(10, 10, 10, 0.78);
+      background: rgba(10, 10, 10, 0.80);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 62px;
+      min-height: 60px;
     }
 
-    .brand-logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-    }
-
-    .brand-logo-img {
-      height: 42px;
-      width: auto;
-      max-width: 190px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.4px;
     }
 
     .btn {
@@ -283,14 +273,7 @@
 </head>
 <body data-theme="royal-gold">
   <header>
-    <div class="brand-logo-wrap">
-      <img
-        id="headerLogoImg"
-        class="brand-logo-img"
-        src="4FFBC104-F1EA-4F6C-A8A0-5DA02C23AD75.png"
-        alt="Bite"
-      />
-    </div>
+    <div class="brand-title">&#128081; Bite</div>
     <button class="btn" id="toggleViewBtn" type="button">Staff Panel</button>
   </header>
 
@@ -426,7 +409,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">App Theme, Logo &amp; Background</div>
+      <div class="card-title">App Theme &amp; Background</div>
       <label for="themeSelect">App Theme</label>
       <select id="themeSelect">
         <option value="royal-gold">Royal Gold</option>
@@ -434,11 +417,8 @@
         <option value="mono-pro">Monochrome Pro</option>
       </select>
 
-      <label for="logoInput">Header Logo File / URL</label>
-      <input id="logoInput" type="text" placeholder="4FFBC104-F1EA-4F6C-A8A0-5DA02C23AD75.png" />
-
-      <label for="bgInput">Background Theme Image File / URL</label>
-      <input id="bgInput" type="text" placeholder="00646790-2AE6-4E5C-B823-A81C259A963F.png" />
+      <label for="bgInput">Background Image File / URL</label>
+      <input id="bgInput" type="text" placeholder="royal-bite-bg.jpg or https://..." />
 
       <button class="btn btn-accent" id="saveThemeBtn" type="button" style="margin-top:8px;">Apply &amp; Save Theme</button>
       <div id="themeOk" class="ok hidden"></div>
@@ -528,9 +508,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v9";
-    const DEFAULT_BG = "00646790-2AE6-4E5C-B823-A81C259A963F.png";
-    const DEFAULT_LOGO = "4FFBC104-F1EA-4F6C-A8A0-5DA02C23AD75.png";
+    const STORAGE_KEY = "royal_bite_new_v1";
+    const DEFAULT_BG = "royal-bite-bg.jpg";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="66" text-anchor="middle" fill="#f59e0b" font-size="18" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -572,7 +551,6 @@
         whatsappNumber: "923017510228",
         theme: "royal-gold",
         bgImage: DEFAULT_BG,
-        logoImage: DEFAULT_LOGO,
         webhookUrl: "",
         birthdayPercent: 25,
         activePhone: "",
@@ -610,7 +588,6 @@
           whatsappNumber: normalizeWaNumber(p.whatsappNumber || base.whatsappNumber),
           theme: normalizeTheme(p.theme),
           bgImage: String(p.bgImage || base.bgImage).trim(),
-          logoImage: String(p.logoImage || base.logoImage).trim(),
           webhookUrl: String(p.webhookUrl || "").trim(),
           birthdayPercent: clampBdayPercent(p.birthdayPercent ?? base.birthdayPercent),
           activePhone: cleanPhone(p.activePhone || ""),
@@ -640,12 +617,6 @@
       document.body.setAttribute("data-theme", normalizeTheme(appData.theme));
       const bg = appData.bgImage || DEFAULT_BG;
       document.documentElement.style.setProperty("--bg-img", `url("${bg.replace(/"/g, "")}")`);
-
-      const logoEl = document.getElementById("headerLogoImg");
-      const logoSrc = appData.logoImage || DEFAULT_LOGO;
-      if (logoEl && logoEl.getAttribute("src") !== logoSrc) {
-        logoEl.src = logoSrc;
-      }
     }
 
     function recomputeCustomerPoints(phone) {
@@ -954,7 +925,6 @@
       `;
 
       document.getElementById("themeSelect").value = normalizeTheme(appData.theme);
-      document.getElementById("logoInput").value = appData.logoImage;
       document.getElementById("bgInput").value = appData.bgImage;
       document.getElementById("bdayPercentInput").value = String(clampBdayPercent(appData.birthdayPercent));
       document.getElementById("waNumberInput").value = appData.whatsappNumber;
@@ -1296,13 +1266,11 @@
     document.getElementById("saveThemeBtn").addEventListener("click", () => {
       appData.theme = normalizeTheme(document.getElementById("themeSelect").value);
       const bg = document.getElementById("bgInput").value.trim();
-      const lg = document.getElementById("logoInput").value.trim();
       if (bg) appData.bgImage = bg;
-      if (lg) appData.logoImage = lg;
       saveData();
       render();
       const ok = document.getElementById("themeOk");
-      ok.textContent = "Theme, logo & background saved.";
+      ok.textContent = "Theme & background saved.";
       ok.classList.remove("hidden");
       setTimeout(() => ok.classList.add("hidden"), 2500);
     });
@@ -1420,12 +1388,6 @@
       msg.classList.remove("hidden");
       setTimeout(() => msg.classList.add("hidden"), 2500);
     });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
 
     render();
   </script>
