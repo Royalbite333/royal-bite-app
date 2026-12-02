@@ -119,6 +119,17 @@
     .card-title { font-size: 16px; font-weight: 900; color: #ffffff; }
     .muted { font-size: 12px; color: var(--muted); }
 
+    .bday-banner {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .item-img {
@@ -249,7 +260,7 @@
   <main class="container" id="customerView">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Customer Number (One-Time)</div>
+        <div class="card-title">Customer Profile (One-Time)</div>
         <span class="muted" id="lockBadge">Not Locked</span>
       </div>
       <p class="muted">Har 500 par +1 point khud add hoga; offer use karne par points khud less honge.</p>
@@ -258,18 +269,32 @@
         <label for="phoneInput">Mobile Number (e.g. 03017510228)</label>
         <input id="phoneInput" type="tel" placeholder="03017510228" />
 
-        <label for="nameInput">Customer Name</label>
+        <label for="nameInput">Name</label>
         <input id="nameInput" type="text" placeholder="Your name" />
 
-        <button class="btn btn-gold" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Number</button>
+        <label for="dobInput">Date of Birth</label>
+        <input id="dobInput" type="date" />
+
+        <div class="bday-banner">
+          Aapko aapke birthday par 25% se 30% tak off milega.
+        </div>
+
+        <button class="btn btn-gold" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Profile</button>
       </div>
 
       <div id="lockedNumberBox" class="hidden">
-        <label for="lockedPhoneField">Saved Number (Locked)</label>
+        <label for="lockedPhoneField">Saved Mobile Number (Locked)</label>
         <input id="lockedPhoneField" type="text" readonly />
 
-        <label for="lockedNameField">Customer Name</label>
+        <label for="lockedNameField">Name</label>
         <input id="lockedNameField" type="text" placeholder="Your name" />
+
+        <label for="lockedDobField">Date of Birth</label>
+        <input id="lockedDobField" type="date" readonly />
+
+        <div class="bday-banner" id="lockedBdayStatus">
+          Aapko aapke birthday par 25% se 30% tak off milega.
+        </div>
 
         <div class="stats">
           <div class="stat">
@@ -293,7 +318,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Points Offers (Auto Less On Use)</div>
+        <div class="card-title">Points &amp; Birthday Offers</div>
         <span class="muted">Tap to apply / remove</span>
       </div>
       <div class="offers-grid" id="offersList"></div>
@@ -328,6 +353,15 @@
       </div>
       <p class="muted">Confirm par har 500 = +1 point aur used points less honge. Reject par auto-reverse hoga. Points manual edit lock hain.</p>
       <div id="ordersQueueList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Birthday Discount Setting (25% to 30%)</div>
+      <p class="muted">Customer ke birthday par kitna percent off mile (25 se 30 ke darmiyan).</p>
+      <label for="bdayPercentInput">Birthday Discount % (25 - 30)</label>
+      <input id="bdayPercentInput" type="number" min="25" max="30" step="1" placeholder="25" />
+      <button class="btn btn-gold" id="saveBdayPctBtn" type="button" style="margin-top:8px;">Save Birthday %</button>
+      <div id="bdayPctOk" class="ok hidden"></div>
     </div>
 
     <div class="card">
@@ -385,7 +419,7 @@
     <div id="staffItemsList"></div>
 
     <div class="card">
-      <div class="card-title">Customers Points Ledger (Strict Auto — No Manual Edit)</div>
+      <div class="card-title">Customers Points &amp; Birthday Ledger (Strict Auto)</div>
       <div id="customersLedgerList"></div>
     </div>
   </section>
@@ -399,7 +433,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v5";
+    const STORAGE_KEY = "royal_bite_app_v6";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="54" text-anchor="middle" fill="#f59e0b" font-size="22">&#128081;</text><text x="60" y="78" text-anchor="middle" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -415,12 +449,28 @@
       return String(val || "").replace(/\D/g, "");
     }
 
+    function clampBdayPercent(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 25;
+      return Math.min(30, Math.max(25, Math.round(n)));
+    }
+
+    function isBirthdayToday(dobStr) {
+      if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return false;
+      const parts = dobStr.split("-");
+      const bMonth = Number(parts[1]);
+      const bDay = Number(parts[2]);
+      const now = new Date();
+      return (now.getMonth() + 1) === bMonth && now.getDate() === bDay;
+    }
+
     function getDefaultState() {
       return {
         staffPin: "1234",
         whatsappNumber: "923017510228",
         bgImage: "bbq-bg.jpg",
         webhookUrl: "",
+        birthdayPercent: 25,
         activePhone: "",
         selectedOfferId: "",
         items: [
@@ -456,6 +506,7 @@
           whatsappNumber: normalizeWaNumber(p.whatsappNumber || base.whatsappNumber),
           bgImage: String(p.bgImage || base.bgImage).trim(),
           webhookUrl: String(p.webhookUrl || "").trim(),
+          birthdayPercent: clampBdayPercent(p.birthdayPercent ?? base.birthdayPercent),
           activePhone: cleanPhone(p.activePhone || ""),
           selectedOfferId: String(p.selectedOfferId || ""),
           items: Array.isArray(p.items) && p.items.length ? p.items : base.items,
@@ -479,10 +530,6 @@
       } catch {}
     }
 
-    // Strict automatic points engine:
-    // - Every 500 of order total earns +1 point automatically
-    // - Used points in offer are automatically deducted (less)
-    // - Rejecting a settled order automatically reverses earned & deducted points
     function recomputeCustomerPoints(phone) {
       const cust = appData.customers[phone];
       if (!cust) return;
@@ -537,24 +584,37 @@
       }
 
       const cust = getCustomer();
-      const offer = appData.offers.find(o => o.id === appData.selectedOfferId && o.active);
+      const isBday = Boolean(cust && isBirthdayToday(cust.dob));
+      const isBdaySelected = appData.selectedOfferId === "bday-special";
+      const offer = !isBdaySelected ? appData.offers.find(o => o.id === appData.selectedOfferId && o.active) : null;
+
       let discount = 0;
       let pointsSpent = 0;
+      let offerLabel = "None";
 
-      if (offer) {
+      if (isBdaySelected) {
+        if (!isBday || subtotal <= 0) {
+          appData.selectedOfferId = "";
+        } else {
+          const pct = clampBdayPercent(appData.birthdayPercent);
+          discount = Math.min(subtotal, Math.round((subtotal * pct) / 100));
+          offerLabel = `Birthday ${pct}% Off`;
+        }
+      } else if (offer) {
         const pts = Number(cust ? cust.points || 0 : 0);
         if (!cust || pts < Number(offer.pointsCost || 0)) {
           appData.selectedOfferId = "";
         } else {
           pointsSpent = Number(offer.pointsCost || 0);
           discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, Number(offer.discountAmount || 0))) : 0;
+          offerLabel = `-${pointsSpent} pts`;
         }
       }
 
       const finalTotal = Math.max(0, subtotal - discount);
       const earnedPoints = Math.floor(finalTotal / 500);
 
-      return { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, lines, offer };
+      return { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, isBday, isBdaySelected, lines, offer };
     }
 
     function notifyCompanionApp(orderObj) {
@@ -618,6 +678,16 @@
         lockedBox.classList.remove("hidden");
         document.getElementById("lockedPhoneField").value = cust.phone;
         document.getElementById("lockedNameField").value = cust.name || "";
+        document.getElementById("lockedDobField").value = cust.dob || "";
+
+        const bdayEl = document.getElementById("lockedBdayStatus");
+        const pct = clampBdayPercent(appData.birthdayPercent);
+        if (isBirthdayToday(cust.dob)) {
+          bdayEl.textContent = `Aaj aapka birthday hai! Aapko ${pct}% birthday off mil raha hai (25%–30% offer active).`;
+        } else {
+          bdayEl.textContent = `Aapko aapke birthday par 25% se 30% tak off milega.`;
+        }
+
         document.getElementById("ptsBalanceText").textContent = String(cust.points || 0);
         document.getElementById("earnPtsText").textContent = `+${earnedPoints}`;
         document.getElementById("ordersCountText").textContent = String(cust.ordersCount || 0);
@@ -690,7 +760,31 @@
       wrap.innerHTML = "";
       const cust = getCustomer();
       const userPts = Number(cust ? cust.points || 0 : 0);
+      const isBday = Boolean(cust && isBirthdayToday(cust.dob));
+      const pct = clampBdayPercent(appData.birthdayPercent);
 
+      // Birthday 25% - 30% Off option
+      const bdayBtn = document.createElement("button");
+      bdayBtn.type = "button";
+      const bdaySelected = appData.selectedOfferId === "bday-special";
+      bdayBtn.className = "offer-btn" + (bdaySelected ? " selected" : "");
+      bdayBtn.disabled = !isBday;
+      bdayBtn.innerHTML = `
+        <div class="offer-top">
+          <span>Birthday Special Off (${pct}% Off • 25%–30% Range)</span>
+          <span class="offer-pts">0 pts</span>
+        </div>
+        <div class="muted">${!cust ? "Pehle number aur DOB lock karein" : isBday ? (bdaySelected ? "Birthday off applied (tap to remove)" : "Aaj aapka birthday hai — tap kar ke apply karein") : "Aapko aapke birthday par 25% se 30% tak off milega."}</div>
+      `;
+      bdayBtn.addEventListener("click", () => {
+        if (!isBday) return;
+        appData.selectedOfferId = appData.selectedOfferId === "bday-special" ? "" : "bday-special";
+        saveData();
+        render();
+      });
+      wrap.appendChild(bdayBtn);
+
+      // Points offers
       for (const off of appData.offers.filter(o => o.active)) {
         const cost = Number(off.pointsCost || 0);
         const eligible = Boolean(cust) && userPts >= cost;
@@ -719,13 +813,14 @@
     }
 
     function renderBar() {
-      const { totalQty, finalTotal, offer } = evaluateOrder();
-      document.getElementById("barMeta").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • Offer: ${offer ? `-${offer.pointsCost} pts` : "None"}`;
+      const { totalQty, finalTotal, offerLabel } = evaluateOrder();
+      document.getElementById("barMeta").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • Offer: ${offerLabel}`;
       document.getElementById("barTotal").textContent = `Total: ${finalTotal}`;
     }
 
     function renderStaff() {
       if (!staffUnlocked) return;
+      document.getElementById("bdayPercentInput").value = String(clampBdayPercent(appData.birthdayPercent));
       document.getElementById("waNumberInput").value = appData.whatsappNumber;
       document.getElementById("bgInput").value = appData.bgImage;
       document.getElementById("webhookUrlInput").value = appData.webhookUrl;
@@ -880,7 +975,7 @@
           const div = document.createElement("div");
           div.className = "list-row";
           div.innerHTML = `
-            <div><strong>${c.phone}</strong> ${c.name ? `• ${c.name}` : ""}</div>
+            <div><strong>${c.phone}</strong> ${c.name ? `• ${c.name}` : ""} ${c.dob ? `• DOB: ${c.dob}` : ""}</div>
             <div class="muted">Auto Points: <strong>${c.points || 0}</strong> • Confirmed Orders: ${c.ordersCount || 0} (No Manual Edit)</div>
           `;
           cWrap.appendChild(div);
@@ -934,17 +1029,31 @@
     document.getElementById("saveLockNumberBtn").addEventListener("click", () => {
       const phone = cleanPhone(document.getElementById("phoneInput").value);
       const name = document.getElementById("nameInput").value.trim();
+      const dob = document.getElementById("dobInput").value.trim();
       const msg = document.getElementById("numMsg");
+
       if (phone.length < 10) {
-        msg.textContent = "Kam az kam 10 digits ka valid number likhein.";
+        msg.textContent = "Kam az kam 10 digits ka valid mobile number likhein.";
         msg.classList.remove("hidden");
         return;
       }
+      if (!name) {
+        msg.textContent = "Apna name likhein.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (!dob) {
+        msg.textContent = "Apni date of birth select karein.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
       msg.classList.add("hidden");
       if (!appData.customers[phone]) {
-        appData.customers[phone] = { phone, name, points: 0, ordersCount: 0 };
-      } else if (name) {
+        appData.customers[phone] = { phone, name, dob, points: 0, ordersCount: 0 };
+      } else {
         appData.customers[phone].name = name;
+        if (!appData.customers[phone].dob) appData.customers[phone].dob = dob;
       }
       appData.activePhone = phone;
       recomputeCustomerPoints(phone);
@@ -975,12 +1084,12 @@
 
       const cust = getCustomer();
       if (!cust) {
-        errEl.textContent = "Pehle apna mobile number save aur lock karein.";
+        errEl.textContent = "Pehle apna mobile number, name aur date of birth save aur lock karein.";
         errEl.classList.remove("hidden");
         return;
       }
 
-      const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, lines, offer } = evaluateOrder();
+      const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines, offer } = evaluateOrder();
       if (totalQty === 0) {
         errEl.textContent = "Kam az kam ek item add karein.";
         errEl.classList.remove("hidden");
@@ -994,13 +1103,14 @@
         id: "ord-" + Date.now(),
         phone: cust.phone,
         name: cust.name || "",
+        dob: cust.dob || "",
         itemsText: lines.join(" | "),
         subtotal,
         discount,
         finalTotal,
         earnedPoints,
         pointsSpent,
-        offerTitle: offer ? offer.title : "",
+        offerTitle: offerLabel,
         note,
         status: "pending",
         createdAt: new Date().toLocaleString()
@@ -1020,8 +1130,10 @@
         "*👑 Bite — New Order*",
         `Order ID: ${orderRecord.id}`,
         `Customer: ${cust.name || "Guest"} (${cust.phone})`,
+        ...(cust.dob ? [`DOB: ${cust.dob}`] : []),
         ...lines,
         `Total: ${finalTotal}`,
+        ...(discount > 0 ? [`Offer (${offerLabel}): -${discount}`] : []),
         `500 = 1 Pt Earn: +${earnedPoints} | Offer Less: -${pointsSpent} pts`
       ];
       if (note) msgLines.push(`Note: ${note}`);
@@ -1046,6 +1158,17 @@
       staffUnlocked = false;
       viewMode = "customer";
       render();
+    });
+
+    document.getElementById("saveBdayPctBtn").addEventListener("click", () => {
+      const pct = clampBdayPercent(document.getElementById("bdayPercentInput").value);
+      appData.birthdayPercent = pct;
+      saveData();
+      render();
+      const ok = document.getElementById("bdayPctOk");
+      ok.textContent = `Birthday discount set to ${pct}% (25%–30% range).`;
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
