@@ -6,24 +6,39 @@
   <meta name="theme-color" content="#0d0d0d" />
   <title>👑 Royal Bite — Order & Rewards</title>
   <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* --- BACKGROUND IMAGE SETUP --- */
-      /* GitHub par upload ki gayi aapki image ka direct link yahan paste karein.
-         Humne ek placeholder diya hai, isay apni image ke link se badal dein. */
-      --bg-img: url("https://your-github-username.github.io/royal-bite-app/your-bday-image.jpg");
-      
-      /* --- END BACKGROUND IMAGE SETUP --- */
-      --overlay: rgba(10, 10, 10, 0.76);
-      --glass: rgba(20, 20, 20, 0.68);
-      --glass-dark: rgba(28, 28, 28, 0.85);
-      --border: rgba(255, 255, 255, 0.12);
-      --gold-border: rgba(245, 158, 11, 0.55);
+      --bg-img: url("bbq-bg.jpg");
+      --overlay: rgba(10, 10, 10, 0.78);
+      --glass: rgba(20, 20, 20, 0.72);
+      --glass-dark: rgba(28, 28, 28, 0.90);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.55);
       --text: #ffffff;
-      --muted: #b3b3b3;
-      --gold: #f59e0b;
+      --muted: #b8b8b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.2);
       --green: #4ade80;
       --danger: #f87171;
+    }
+
+    body[data-theme="bbq-crimson"] {
+      --overlay: rgba(18, 6, 6, 0.80);
+      --glass: rgba(34, 12, 12, 0.74);
+      --glass-dark: rgba(46, 16, 16, 0.92);
+      --accent-border: rgba(239, 68, 68, 0.65);
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.22);
+    }
+
+    body[data-theme="mono-pro"] {
+      --overlay: rgba(8, 8, 8, 0.82);
+      --glass: rgba(18, 18, 18, 0.74);
+      --glass-dark: rgba(26, 26, 26, 0.92);
+      --accent-border: rgba(255, 255, 255, 0.45);
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -32,23 +47,21 @@
       min-height: 100vh;
       color: var(--text);
       background-color: #0b0b0b;
-      /* --- BACKGROUND IMAGE LAYER --- */
       background-image:
-        linear-gradient(var(--overlay), var(--overlay)), /* Dark Overlay for Text Visibility */
-        var(--bg-img); /* Your uploaded image */
+        linear-gradient(var(--overlay), var(--overlay)),
+        var(--bg-img);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       padding-bottom: 120px;
     }
 
-    /* --- HEADER & LOGO --- */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(10, 10, 10, 0.8); /* Semi-transparent header */
-      backdrop-filter: blur(6px);
+      background: rgba(10, 10, 10, 0.84);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
       display: flex;
@@ -58,27 +71,25 @@
     }
 
     .brand { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-    
     .brand-top { display: flex; align-items: center; gap: 6px; }
-    .crown { font-size: 18px; color: var(--gold); margin-top: -2px; }
-    .brand-title { font-size: 17px; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;}
-    
-    .brand-urdu { font-size: 16px; font-weight: 700; color: var(--gold); margin-top: -2px; font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif; }
+    .crown { font-size: 18px; color: var(--accent); margin-top: -2px; }
+    .brand-title { font-size: 17px; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px; }
+    .brand-urdu { font-size: 16px; font-weight: 700; color: var(--accent); margin-top: -2px; font-family: 'Noto Nastaliq Urdu', serif; }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--glass-dark);
       color: #ffffff;
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 7px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-primary {
       width: 100%;
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--accent-border);
       background: #ffffff;
       color: #0b0b0b;
       border-radius: 12px;
@@ -88,10 +99,10 @@
       cursor: pointer;
     }
 
-    .btn-gold {
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid var(--gold-border);
-      color: #fde68a;
+    .btn-accent {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #ffffff;
     }
 
     .btn-ok {
@@ -110,7 +121,7 @@
 
     .card {
       background: var(--glass);
-      backdrop-filter: blur(10px); /* More blur on cards for better readability */
+      backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -133,9 +144,9 @@
       margin-top: 8px;
       padding: 9px 12px;
       border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: rgba(245, 158, 11, 0.18);
-      color: #fde68a;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
     }
@@ -152,7 +163,7 @@
       flex-shrink: 0;
     }
     .item-name { font-size: 15px; font-weight: 800; color: #ffffff; }
-    .item-price { font-size: 13px; color: var(--gold); font-weight: 800; margin-top: 2px; }
+    .item-price { font-size: 13px; color: var(--accent); font-weight: 800; margin-top: 2px; }
 
     .qty-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .qty-btn {
@@ -170,7 +181,7 @@
     .qty-num { min-width: 22px; text-align: center; font-weight: 900; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       margin-top: 5px;
       padding: 10px 12px;
@@ -181,8 +192,8 @@
       font-size: 14px;
     }
     input[readonly] {
-      border-color: var(--gold-border);
-      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
 
     .stats {
@@ -198,7 +209,7 @@
       padding: 9px;
       text-align: center;
     }
-    .stat-v { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .stat-v { font-size: 16px; font-weight: 900; color: var(--accent); }
     .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .offers-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -213,12 +224,12 @@
       cursor: pointer;
     }
     .offer-btn.selected {
-      border-color: var(--gold-border);
-      background: rgba(245, 158, 11, 0.3);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
     .offer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 13px; }
-    .offer-pts { color: var(--gold); }
+    .offer-pts { color: var(--accent); }
 
     .list-row {
       border-top: 1px solid var(--border);
@@ -257,10 +268,8 @@
     .ok { color: var(--green); font-size: 12px; font-weight: 700; margin-top: 8px; }
     .hidden { display: none !important; }
   </style>
-  <!-- Import Urdu Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-theme="royal-gold">
   <header>
     <div class="brand">
       <div class="brand-top">
@@ -291,10 +300,10 @@
         <input id="dobInput" type="date" />
 
         <div class="bday-banner">
-          Aapko aapke birthday par 25% से 30% tak off milega.
+          Aapko aapke birthday par 25% se 30% tak off milega.
         </div>
 
-        <button class="btn btn-gold" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Profile</button>
+        <button class="btn btn-accent" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Profile</button>
       </div>
 
       <div id="lockedNumberBox" class="hidden">
@@ -361,24 +370,77 @@
   </section>
 
   <section class="container hidden" id="staffPanelView">
+    <!-- TOTAL SUMMARY & FULL LIST -->
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Orders Queue (Auto Points Engine)</div>
+        <div class="card-title">Total Summary &amp; Full List</div>
         <button class="btn" id="lockPanelBtn" type="button">Lock</button>
       </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-v" id="sumTotalItems">0</div>
+          <div class="stat-l">Total Items</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumTotalOffers">0</div>
+          <div class="stat-l">Total Offers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumTotalOrders">0</div>
+          <div class="stat-l">Total Orders</div>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:8px;">
+        <div class="stat">
+          <div class="stat-v" id="sumTotalCustomers">0</div>
+          <div class="stat-l">Total Customers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumConfirmedSales">0</div>
+          <div class="stat-l">Confirmed Rs.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumActivePoints">0</div>
+          <div class="stat-l">Total Points</div>
+        </div>
+      </div>
+      <div id="totalFullListBreakdown" class="list-row muted"></div>
+    </div>
+
+    <!-- ORDERS QUEUE -->
+    <div class="card">
+      <div class="card-title">Orders Queue (Auto Points Engine)</div>
       <p class="muted">Confirm par har 500 = +1 point aur used points less honge. Reject par auto-reverse hoga. Points manual edit lock hain.</p>
       <div id="ordersQueueList"></div>
     </div>
 
+    <!-- THEME & APPEARANCE -->
+    <div class="card">
+      <div class="card-title">App Theme &amp; Background</div>
+      <label for="themeSelect">App Theme</label>
+      <select id="themeSelect">
+        <option value="royal-gold">Royal Gold</option>
+        <option value="bbq-crimson">BBQ Crimson</option>
+        <option value="mono-pro">Monochrome Pro</option>
+      </select>
+
+      <label for="bgInput">Background Image File / URL</label>
+      <input id="bgInput" type="text" placeholder="bbq-bg.jpg or https://..." />
+
+      <button class="btn btn-accent" id="saveThemeBtn" type="button" style="margin-top:8px;">Apply &amp; Save Theme</button>
+      <div id="themeOk" class="ok hidden"></div>
+    </div>
+
+    <!-- BIRTHDAY DISCOUNT -->
     <div class="card">
       <div class="card-title">Birthday Discount Setting (25% to 30%)</div>
-      <p class="muted">Customer ke birthday par kitna percent off mile (25 se 30 ke darmiyan).</p>
       <label for="bdayPercentInput">Birthday Discount % (25 - 30)</label>
       <input id="bdayPercentInput" type="number" min="25" max="30" step="1" placeholder="25" />
-      <button class="btn btn-gold" id="saveBdayPctBtn" type="button" style="margin-top:8px;">Save Birthday %</button>
+      <button class="btn btn-accent" id="saveBdayPctBtn" type="button" style="margin-top:8px;">Save Birthday %</button>
       <div id="bdayPctOk" class="ok hidden"></div>
     </div>
 
+    <!-- REWARD RULES -->
     <div class="card">
       <div class="card-title">Points Reward Rules</div>
       <label for="ruleTitleInput">Reward / Deal Name</label>
@@ -390,33 +452,33 @@
       <label for="ruleDiscInput">Discount Amount (Rs.)</label>
       <input id="ruleDiscInput" type="number" min="0" step="1" placeholder="50" />
 
-      <button class="btn btn-gold" id="addRuleBtn" type="button" style="margin-top:8px;">Add Reward Rule</button>
+      <button class="btn btn-accent" id="addRuleBtn" type="button" style="margin-top:8px;">Add Reward Rule</button>
       <div id="rulesEditorList"></div>
     </div>
 
+    <!-- SHOP & WEBHOOK -->
     <div class="card">
       <div class="card-title">Shop &amp; Companion App Settings</div>
       <label for="waNumberInput">Receiving WhatsApp Number</label>
       <input id="waNumberInput" type="tel" placeholder="03017510228" />
 
-      <label for="bgInput">Background Image File / URL</label>
-      <input id="bgInput" type="text" placeholder="bbq-bg.jpg or https://..." />
-
       <label for="webhookUrlInput">Other App Webhook URL (Optional HTTPS)</label>
       <input id="webhookUrlInput" type="url" placeholder="https://your-other-app.example/order-alert" />
 
-      <button class="btn btn-gold" id="saveSettingsBtn" type="button" style="margin-top:8px;">Save Settings</button>
+      <button class="btn btn-accent" id="saveSettingsBtn" type="button" style="margin-top:8px;">Save Settings</button>
       <div id="settingsOk" class="ok hidden"></div>
     </div>
 
+    <!-- CHANGE PASSWORD -->
     <div class="card">
       <div class="card-title">Change Staff PIN / Password</div>
       <label for="newPinInput">New PIN / Password (min 4 chars)</label>
       <input id="newPinInput" type="text" placeholder="Naya PIN / password likhein" />
-      <button class="btn btn-gold" id="updatePinBtn" type="button" style="margin-top:8px;">Save New PIN</button>
+      <button class="btn btn-accent" id="updatePinBtn" type="button" style="margin-top:8px;">Save New PIN</button>
       <div id="pinMsg" class="ok hidden"></div>
     </div>
 
+    <!-- ADD ITEM -->
     <div class="card">
       <div class="card-title">Add Counter Item</div>
       <label for="addNameInput">Item Name</label>
@@ -433,9 +495,21 @@
 
     <div id="staffItemsList"></div>
 
+    <!-- CUSTOMERS LEDGER -->
     <div class="card">
       <div class="card-title">Customers Points &amp; Birthday Ledger (Strict Auto)</div>
       <div id="customersLedgerList"></div>
+    </div>
+
+    <!-- RESET / INITIAL OPTION -->
+    <div class="card">
+      <div class="card-title">Reset / Initial Data</div>
+      <p class="muted">Yahan se aap orders/customers clear kar sakte hain ya poori app ko initial default state par reset kar sakte hain.</p>
+      <div class="btn-row">
+        <button class="btn btn-danger" id="clearOrdersCustBtn" type="button">Clear Orders &amp; Customers</button>
+        <button class="btn btn-danger" id="resetInitialBtn" type="button">Reset To Initial State</button>
+      </div>
+      <div id="resetMsg" class="ok hidden"></div>
     </div>
   </section>
 
@@ -448,7 +522,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v7";
+    const STORAGE_KEY = "royal_bite_app_v8";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="54" text-anchor="middle" fill="#f59e0b" font-size="22">&#128081;</text><text x="60" y="78" text-anchor="middle" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -470,6 +544,11 @@
       return Math.min(30, Math.max(25, Math.round(n)));
     }
 
+    function normalizeTheme(val) {
+      if (val === "bbq-crimson" || val === "mono-pro" || val === "royal-gold") return val;
+      return "royal-gold";
+    }
+
     function isBirthdayToday(dobStr) {
       if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return false;
       const parts = dobStr.split("-");
@@ -483,6 +562,7 @@
       return {
         staffPin: "1234",
         whatsappNumber: "923017510228",
+        theme: "royal-gold",
         bgImage: "bbq-bg.jpg",
         webhookUrl: "",
         birthdayPercent: 25,
@@ -519,6 +599,7 @@
         return {
           staffPin: String(p.staffPin || base.staffPin),
           whatsappNumber: normalizeWaNumber(p.whatsappNumber || base.whatsappNumber),
+          theme: normalizeTheme(p.theme),
           bgImage: String(p.bgImage || base.bgImage).trim(),
           webhookUrl: String(p.webhookUrl || "").trim(),
           birthdayPercent: clampBdayPercent(p.birthdayPercent ?? base.birthdayPercent),
@@ -543,6 +624,12 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch {}
+    }
+
+    function applyVisualTheme() {
+      document.body.setAttribute("data-theme", normalizeTheme(appData.theme));
+      const bg = appData.bgImage || "bbq-bg.jpg";
+      document.documentElement.style.setProperty("--bg-img", `url("${bg.replace(/"/g, "")}")`);
     }
 
     function recomputeCustomerPoints(phone) {
@@ -624,7 +711,7 @@
       const finalTotal = Math.max(0, subtotal - discount);
       const earnedPoints = Math.floor(finalTotal / 500);
 
-      return { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, isBday, isBdaySelected, lines, offer };
+      return { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines, offer };
     }
 
     function notifyCompanionApp(orderObj) {
@@ -828,9 +915,32 @@
 
     function renderStaff() {
       if (!staffUnlocked) return;
+
+      const custKeys = Object.keys(appData.customers);
+      for (const ph of custKeys) recomputeCustomerPoints(ph);
+
+      const confirmedOrders = appData.orders.filter(o => o.status === "confirmed");
+      const confirmedSales = confirmedOrders.reduce((acc, o) => acc + Number(o.finalTotal || 0), 0);
+      const totalPointsAll = custKeys.reduce((acc, k) => acc + Number(appData.customers[k].points || 0), 0);
+
+      document.getElementById("sumTotalItems").textContent = String(appData.items.length);
+      document.getElementById("sumTotalOffers").textContent = String(appData.offers.length);
+      document.getElementById("sumTotalOrders").textContent = String(appData.orders.length);
+      document.getElementById("sumTotalCustomers").textContent = String(custKeys.length);
+      document.getElementById("sumConfirmedSales").textContent = String(confirmedSales);
+      document.getElementById("sumActivePoints").textContent = String(totalPointsAll);
+
+      const itemNames = appData.items.map(i => `${i.name} (Rs.${i.price})`).join(", ");
+      const offerNames = appData.offers.map(o => `${o.title} [${o.pointsCost} pts]`).join(" • ");
+      document.getElementById("totalFullListBreakdown").innerHTML = `
+        <div><strong>Items List:</strong> ${itemNames || "None"}</div>
+        <div style="margin-top:4px;"><strong>Offers List:</strong> ${offerNames || "None"}</div>
+      `;
+
+      document.getElementById("themeSelect").value = normalizeTheme(appData.theme);
+      document.getElementById("bgInput").value = appData.bgImage;
       document.getElementById("bdayPercentInput").value = String(clampBdayPercent(appData.birthdayPercent));
       document.getElementById("waNumberInput").value = appData.whatsappNumber;
-      document.getElementById("bgInput").value = appData.bgImage;
       document.getElementById("webhookUrlInput").value = appData.webhookUrl;
 
       const qWrap = document.getElementById("ordersQueueList");
@@ -888,7 +998,7 @@
 
         const editBtn = document.createElement("button");
         editBtn.type = "button";
-        editBtn.className = "btn btn-gold";
+        editBtn.className = "btn btn-accent";
         editBtn.textContent = "Edit Rule";
         editBtn.addEventListener("click", () => {
           const t = prompt("Reward title:", off.title);
@@ -943,7 +1053,7 @@
 
         const prBtn = document.createElement("button");
         prBtn.type = "button";
-        prBtn.className = "btn btn-gold";
+        prBtn.className = "btn btn-accent";
         prBtn.textContent = "Edit Price";
         prBtn.addEventListener("click", () => {
           const val = prompt(`${it.name} ki nayi price:`, String(it.price));
@@ -973,12 +1083,10 @@
 
       const cWrap = document.getElementById("customersLedgerList");
       cWrap.innerHTML = "";
-      const phones = Object.keys(appData.customers);
-      if (!phones.length) {
+      if (!custKeys.length) {
         cWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi koi customer record nahi hai.</div>`;
       } else {
-        for (const ph of phones) {
-          recomputeCustomerPoints(ph);
+        for (const ph of custKeys) {
           const c = appData.customers[ph];
           const div = document.createElement("div");
           div.className = "list-row";
@@ -1019,6 +1127,7 @@
     }
 
     function render() {
+      applyVisualTheme();
       renderViews();
       renderCustomerBox();
       renderMenu();
@@ -1096,7 +1205,7 @@
         return;
       }
 
-      const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines, offer } = evaluateOrder();
+      const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines } = evaluateOrder();
       if (totalQty === 0) {
         errEl.textContent = "Kam az kam ek item add karein.";
         errEl.classList.remove("hidden");
@@ -1167,6 +1276,18 @@
       render();
     });
 
+    document.getElementById("saveThemeBtn").addEventListener("click", () => {
+      appData.theme = normalizeTheme(document.getElementById("themeSelect").value);
+      const bg = document.getElementById("bgInput").value.trim();
+      if (bg) appData.bgImage = bg;
+      saveData();
+      render();
+      const ok = document.getElementById("themeOk");
+      ok.textContent = "Theme & background saved.";
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    });
+
     document.getElementById("saveBdayPctBtn").addEventListener("click", () => {
       const pct = clampBdayPercent(document.getElementById("bdayPercentInput").value);
       appData.birthdayPercent = pct;
@@ -1180,12 +1301,10 @@
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       const wa = normalizeWaNumber(document.getElementById("waNumberInput").value);
-      const bg = document.getElementById("bgInput").value.trim();
       const wh = document.getElementById("webhookUrlInput").value.trim();
       const ok = document.getElementById("settingsOk");
 
       appData.whatsappNumber = wa;
-      if (bg) appData.bgImage = bg;
       appData.webhookUrl = wh;
       saveData();
       render();
@@ -1254,6 +1373,33 @@
       document.getElementById("addImgInput").value = "";
       saveData();
       render();
+    });
+
+    document.getElementById("clearOrdersCustBtn").addEventListener("click", () => {
+      if (!confirm("Kya aap waqai sab orders aur customers clear karna chahte hain?")) return;
+      appData.orders = [];
+      appData.customers = {};
+      appData.activePhone = "";
+      appData.selectedOfferId = "";
+      saveData();
+      render();
+      const msg = document.getElementById("resetMsg");
+      msg.textContent = "Orders aur customers clear ho gaye.";
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("resetInitialBtn").addEventListener("click", () => {
+      if (!confirm("Kya aap poori app ko initial default settings par reset karna chahte hain?")) return;
+      const fresh = getDefaultState();
+      fresh.staffPin = appData.staffPin;
+      appData = fresh;
+      saveData();
+      render();
+      const msg = document.getElementById("resetMsg");
+      msg.textContent = "App initial state par reset ho gayi.";
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
     });
 
     if ("serviceWorker" in navigator) {
