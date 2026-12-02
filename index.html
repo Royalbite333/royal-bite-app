@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#120909" />
-  <title>Royal Bite — Order & Rewards</title>
+  <meta name="theme-color" content="#0d0d0d" />
+  <title>👑 Bite — Royal Bite Order & Rewards</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-img: url("bbq-bg.jpg");
-      --overlay: rgba(12, 8, 8, 0.80);
-      --glass: rgba(24, 16, 16, 0.72);
-      --glass-dark: rgba(34, 21, 21, 0.90);
-      --border: rgba(245, 158, 11, 0.25);
-      --text: #fff7ed;
-      --muted: #d6c7b2;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
+      --overlay: rgba(10, 10, 10, 0.84);
+      --glass: rgba(20, 20, 20, 0.72);
+      --glass-dark: rgba(28, 28, 28, 0.92);
+      --border: rgba(255, 255, 255, 0.16);
+      --gold-border: rgba(245, 158, 11, 0.55);
+      --text: #ffffff;
+      --muted: #b3b3b3;
       --gold: #f59e0b;
       --danger: #f87171;
     }
@@ -26,11 +25,11 @@
     body {
       min-height: 100vh;
       color: var(--text);
-      background-color: #120909;
+      background-color: #0b0b0b;
       background-image:
         linear-gradient(var(--overlay), var(--overlay)),
         var(--bg-img),
-        radial-gradient(circle at top, rgba(239, 68, 68, 0.22), transparent 60%);
+        radial-gradient(circle at top, rgba(245, 158, 11, 0.14), transparent 65%);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -41,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(14, 9, 9, 0.88);
+      background: rgba(10, 10, 10, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -51,14 +50,14 @@
     }
 
     .brand { display: flex; align-items: center; gap: 8px; }
-    .crown { font-size: 20px; line-height: 1; }
-    .brand-title { font-size: 19px; font-weight: 800; color: #fff; }
+    .crown { font-size: 21px; line-height: 1; color: var(--gold); }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; color: #ffffff; }
     .brand-title span { color: var(--gold); }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--glass-dark);
-      color: var(--text);
+      color: #ffffff;
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 12px;
@@ -68,20 +67,19 @@
 
     .btn-primary {
       width: 100%;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), #b91c1c);
-      color: #fff;
+      border: 1px solid var(--gold-border);
+      background: #ffffff;
+      color: #0b0b0b;
       border-radius: 12px;
       padding: 13px 16px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
-    .btn-primary:hover { background: linear-gradient(135deg, var(--accent-hover), #991b1b); }
 
     .btn-gold {
       background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.5);
+      border: 1px solid var(--gold-border);
       color: #fde68a;
     }
 
@@ -101,7 +99,6 @@
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
 
     .card-head {
@@ -112,7 +109,7 @@
       margin-bottom: 8px;
     }
 
-    .card-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .card-title { font-size: 16px; font-weight: 900; color: #ffffff; }
     .muted { font-size: 12px; color: var(--muted); }
 
     .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -126,8 +123,8 @@
       background: rgba(255, 255, 255, 0.06);
       flex-shrink: 0;
     }
-    .item-name { font-size: 15px; font-weight: 700; color: #fff; }
-    .item-price { font-size: 13px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .item-name { font-size: 15px; font-weight: 800; color: #ffffff; }
+    .item-price { font-size: 13px; color: var(--gold); font-weight: 800; margin-top: 2px; }
 
     .badge-out {
       display: inline-block;
@@ -147,13 +144,13 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      color: #ffffff;
       font-size: 18px;
       font-weight: 800;
       cursor: pointer;
     }
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .qty-num { min-width: 22px; text-align: center; font-weight: 800; }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 900; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
     input, textarea, select {
@@ -162,13 +159,13 @@
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(12, 8, 8, 0.75);
-      color: #fff;
+      background: rgba(10, 10, 10, 0.82);
+      color: #ffffff;
       font-size: 14px;
     }
     input[readonly] {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: rgba(20, 42, 28, 0.55);
+      border-color: var(--gold-border);
+      background: rgba(245, 158, 11, 0.12);
     }
 
     .stats {
@@ -184,7 +181,7 @@
       padding: 9px;
       text-align: center;
     }
-    .stat-v { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .stat-v { font-size: 16px; font-weight: 900; color: var(--gold); }
     .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .offers-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -195,12 +192,12 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
-      color: #fff;
+      color: #ffffff;
       cursor: pointer;
     }
     .offer-btn.selected {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold-border);
+      background: rgba(245, 158, 11, 0.2);
     }
     .offer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 13px; }
@@ -219,7 +216,7 @@
       right: 0;
       bottom: 0;
       z-index: 35;
-      background: rgba(14, 9, 9, 0.92);
+      background: rgba(10, 10, 10, 0.94);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
@@ -237,7 +234,7 @@
   <header>
     <div class="brand">
       <span class="crown" aria-hidden="true">&#128081;</span>
-      <div class="brand-title">Royal <span>Bite</span></div>
+      <div class="brand-title"><span>Bite</span></div>
     </div>
     <button class="btn" id="toggleViewBtn" type="button">Staff Panel</button>
   </header>
@@ -248,13 +245,13 @@
         <div class="card-title">Customer Number (One-Time)</div>
         <span class="muted" id="lockBadge">Not Locked</span>
       </div>
-      <p class="muted">Enter your mobile number once. Each number has its own separate profile, points, and deals.</p>
+      <p class="muted">Number ek hi dafa save aur lock hoga. Har number ka apna alag record aur points hain.</p>
 
       <div id="setupNumberBox">
-        <label for="phoneInput">Mobile Number (e.g. 03001234567)</label>
-        <input id="phoneInput" type="tel" placeholder="03001234567" />
+        <label for="phoneInput">Mobile Number (e.g. 03017510228)</label>
+        <input id="phoneInput" type="tel" placeholder="03017510228" />
 
-        <label for="nameInput">Your Name</label>
+        <label for="nameInput">Customer Name</label>
         <input id="nameInput" type="text" placeholder="Your name" />
 
         <button class="btn btn-gold" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Number</button>
@@ -289,7 +286,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Redeem Points &amp; Deals</div>
+        <div class="card-title">Points Offers &amp; Deals</div>
         <span class="muted">Tap to apply / remove</span>
       </div>
       <div class="offers-grid" id="offersList"></div>
@@ -298,7 +295,7 @@
     <div class="card">
       <div class="card-title">Order Note &amp; WhatsApp</div>
       <label for="noteInput">Address / Note (Optional)</label>
-      <textarea id="noteInput" rows="2" placeholder="Address or special instructions"></textarea>
+      <textarea id="noteInput" rows="2" placeholder="Address ya note likhein"></textarea>
 
       <div id="orderErr" class="err hidden"></div>
       <div id="orderOk" class="ok hidden"></div>
@@ -309,10 +306,10 @@
   <section class="container hidden" id="staffLoginView">
     <div class="card">
       <div class="card-title">Staff Login</div>
-      <p class="muted">Enter Staff PIN / Password to open Staff Panel.</p>
+      <p class="muted">Staff PIN / Password enter karein.</p>
       <label for="loginPinInput">Staff PIN / Password</label>
       <input id="loginPinInput" type="password" placeholder="Enter PIN" />
-      <div id="loginErr" class="err hidden">Incorrect PIN. Try again.</div>
+      <div id="loginErr" class="err hidden">Ghalat PIN. Dobara try karein.</div>
       <button class="btn-primary" id="loginBtn" type="button" style="margin-top:10px;">Unlock Staff Panel</button>
     </div>
   </section>
@@ -320,14 +317,14 @@
   <section class="container hidden" id="staffPanelView">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Royal Bite Settings</div>
+        <div class="card-title">Shop Settings</div>
         <button class="btn" id="lockPanelBtn" type="button">Lock</button>
       </div>
 
-      <label for="waNumberInput">Order Receiving WhatsApp Number (Country code + number, no +)</label>
-      <input id="waNumberInput" type="tel" placeholder="923001234567" />
+      <label for="waNumberInput">Receiving WhatsApp Number (e.g. 03017510228 ya 923017510228)</label>
+      <input id="waNumberInput" type="tel" placeholder="03017510228" />
 
-      <label for="bgInput">BBQ Background Image File / URL (e.g. bbq-bg.jpg)</label>
+      <label for="bgInput">Background Image File / URL (e.g. bbq-bg.jpg)</label>
       <input id="bgInput" type="text" placeholder="bbq-bg.jpg or https://..." />
 
       <button class="btn btn-gold" id="saveSettingsBtn" type="button" style="margin-top:8px;">Save Settings</button>
@@ -337,18 +334,18 @@
     <div class="card">
       <div class="card-title">Change Staff PIN / Password</div>
       <label for="newPinInput">New PIN / Password (min 4 chars)</label>
-      <input id="newPinInput" type="text" placeholder="Enter new PIN / password" />
+      <input id="newPinInput" type="text" placeholder="Naya PIN / password likhein" />
       <button class="btn btn-gold" id="updatePinBtn" type="button" style="margin-top:8px;">Save New PIN</button>
       <div id="pinMsg" class="ok hidden"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Add Menu Item</div>
+      <div class="card-title">Add Counter Item</div>
       <label for="addNameInput">Item Name</label>
       <input id="addNameInput" type="text" placeholder="e.g. Dumchi" />
 
       <label for="addPriceInput">Price</label>
-      <input id="addPriceInput" type="number" min="1" step="1" placeholder="100" />
+      <input id="addPriceInput" type="number" min="1" step="1" placeholder="50" />
 
       <label for="addImgInput">Image File / URL (e.g. dumchi.jpg)</label>
       <input id="addImgInput" type="text" placeholder="dumchi.jpg or https://..." />
@@ -359,14 +356,18 @@
     <div id="staffItemsList"></div>
 
     <div class="card">
-      <div class="card-title">Points Usage &amp; Alerts (Auto-Saved)</div>
-      <p class="muted">Whenever a customer uses points/deals on an order, it is recorded here.</p>
+      <div class="card-title">Edit Offers &amp; Deals (Easy Staff Control)</div>
+      <p class="muted">Kisi bhi offer ke points ya discount ko yahan se badal kar Save karein.</p>
+      <div id="staffOffersEditor"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Points Usage Log (Auto-Saved)</div>
       <div id="redemptionsLogList"></div>
     </div>
 
     <div class="card">
       <div class="card-title">Customers &amp; Points Monitor</div>
-      <p class="muted">Separate record for each phone number with live points and manual adjustment.</p>
       <div id="customersMonitorList"></div>
     </div>
   </section>
@@ -374,49 +375,57 @@
   <div class="bottom-bar" id="bottomBar">
     <div>
       <div class="muted" id="barMeta">0 items &bull; Offer: None</div>
-      <div style="font-size:17px; font-weight:800;" id="barTotal">Total: 0</div>
+      <div style="font-size:17px; font-weight:900;" id="barTotal">Total: 0</div>
     </div>
     <button class="btn" id="clearBtn" type="button">Clear</button>
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v2";
+    const STORAGE_KEY = "royal_bite_app_v3";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#261515"/><text x="60" y="66" text-anchor="middle" fill="#f59e0b" font-size="18" font-family="sans-serif" font-weight="bold">ROYAL BITE</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="54" text-anchor="middle" fill="#f59e0b" font-size="22">&#128081;</text><text x="60" y="78" text-anchor="middle" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
 
-    const DEFAULT_OFFERS = [
-      { id: "off-5-tea", title: "5 Pts: Tea @ 39 (was 60)", pointsCost: 5, kind: "tea_39" },
-      { id: "off-10-free-tea", title: "10 Pts: 1 Tea Free", pointsCost: 10, kind: "free_tea" },
-      { id: "off-15-free-bottle", title: "15 Pts: 1 Regular Bottle Free", pointsCost: 15, kind: "free_bottle" },
-      { id: "off-30-dumchi", title: "30 Pts: 5 Dumchi Deal (Rs. 350)", pointsCost: 30, kind: "dumchi_5_deal" },
-      { id: "off-50-boti-150", title: "50 Pts: Malai Boti @ 150 (was 250)", pointsCost: 50, kind: "boti_150" },
-      { id: "off-100-free-boti", title: "100 Pts: Malai Boti Free", pointsCost: 100, kind: "free_boti" },
-      { id: "off-250-leg-deal", title: "250 Pts: Full Leg Pc @ 350 (was 450) + 1 Regular Bottle Free", pointsCost: 250, kind: "leg_350_bottle" }
-    ];
+    function normalizeWaNumber(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "923017510228";
+      if (digits.startsWith("0") && digits.length === 11) {
+        return "92" + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function cleanPhone(val) {
+      return String(val || "").replace(/\D/g, "");
+    }
 
     function getDefaultState() {
       return {
         staffPin: "1234",
-        whatsappNumber: "923001234567",
+        whatsappNumber: "923017510228",
         bgImage: "bbq-bg.jpg",
         activePhone: "",
         selectedOfferId: "",
         items: [
           { id: "tea", name: "Tea", price: 60, image: "tea.jpg", available: true },
           { id: "bottle", name: "Regular Bottle", price: 90, image: "bottle.jpg", available: true },
-          { id: "dumchi", name: "Dumchi", price: 100, image: "dumchi.jpg", available: true },
+          { id: "dumchi", name: "Dumchi", price: 50, image: "dumchi.jpg", available: true },
           { id: "boti", name: "Malai Boti", price: 250, image: "boti.jpg", available: true },
           { id: "leg", name: "Full Leg Pc", price: 450, image: "leg.jpg", available: true }
+        ],
+        offers: [
+          { id: "off-5", title: "Tea @ 39 (was 60)", pointsCost: 5, discountAmount: 21, active: true },
+          { id: "off-10", title: "1 Tea Free", pointsCost: 10, discountAmount: 60, active: true },
+          { id: "off-15", title: "1 Regular Bottle Free", pointsCost: 15, discountAmount: 90, active: true },
+          { id: "off-30", title: "5 Dumchi Special Deal (5 x 50 = 250)", pointsCost: 30, discountAmount: 50, active: true },
+          { id: "off-50", title: "Malai Boti @ 150 (was 250)", pointsCost: 50, discountAmount: 100, active: true },
+          { id: "off-100", title: "Malai Boti Free", pointsCost: 100, discountAmount: 250, active: true },
+          { id: "off-250", title: "Full Leg Pc @ 350 + 1 Regular Bottle Free", pointsCost: 250, discountAmount: 190, active: true }
         ],
         customers: {},
         redemptions: [],
         cart: {}
       };
-    }
-
-    function cleanPhone(val) {
-      return String(val || "").replace(/\D/g, "");
     }
 
     function loadData() {
@@ -427,11 +436,12 @@
         const p = JSON.parse(raw);
         return {
           staffPin: String(p.staffPin || base.staffPin),
-          whatsappNumber: cleanPhone(p.whatsappNumber || base.whatsappNumber),
+          whatsappNumber: normalizeWaNumber(p.whatsappNumber || base.whatsappNumber),
           bgImage: String(p.bgImage || base.bgImage).trim(),
           activePhone: cleanPhone(p.activePhone || ""),
           selectedOfferId: String(p.selectedOfferId || ""),
           items: Array.isArray(p.items) && p.items.length ? p.items : base.items,
+          offers: Array.isArray(p.offers) && p.offers.length ? p.offers : base.offers,
           customers: p.customers && typeof p.customers === "object" ? p.customers : {},
           redemptions: Array.isArray(p.redemptions) ? p.redemptions : [],
           cart: p.cart && typeof p.cart === "object" ? p.cart : {}
@@ -466,15 +476,6 @@
       return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
     }
 
-    function findItemByKind(kind) {
-      if (kind === "tea") return appData.items.find(i => i.id === "tea" || i.name.toLowerCase().includes("tea"));
-      if (kind === "bottle") return appData.items.find(i => i.id === "bottle" || i.name.toLowerCase().includes("bottle"));
-      if (kind === "dumchi") return appData.items.find(i => i.id === "dumchi" || i.name.toLowerCase().includes("dumchi"));
-      if (kind === "boti") return appData.items.find(i => i.id === "boti" || i.name.toLowerCase().includes("boti"));
-      if (kind === "leg") return appData.items.find(i => i.id === "leg" || i.name.toLowerCase().includes("leg"));
-      return null;
-    }
-
     function evaluateOrder() {
       let subtotal = 0;
       let totalQty = 0;
@@ -492,47 +493,17 @@
       }
 
       const cust = getCustomer();
-      const offer = DEFAULT_OFFERS.find(o => o.id === appData.selectedOfferId);
+      const offer = appData.offers.find(o => o.id === appData.selectedOfferId && o.active);
       let discount = 0;
       let pointsSpent = 0;
 
       if (offer) {
         const pts = Number(cust ? cust.points || 0 : 0);
-        if (!cust || pts < offer.pointsCost) {
+        if (!cust || pts < Number(offer.pointsCost || 0)) {
           appData.selectedOfferId = "";
         } else {
-          pointsSpent = offer.pointsCost;
-          if (offer.kind === "tea_39") {
-            const teaItem = findItemByKind("tea");
-            const teaPrice = teaItem ? Number(teaItem.price) : 60;
-            discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, teaPrice - 39)) : 0;
-          } else if (offer.kind === "free_tea") {
-            const teaItem = findItemByKind("tea");
-            const teaPrice = teaItem ? Number(teaItem.price) : 60;
-            discount = subtotal > 0 ? Math.min(subtotal, teaPrice) : 0;
-          } else if (offer.kind === "free_bottle") {
-            const bItem = findItemByKind("bottle");
-            const bPrice = bItem ? Number(bItem.price) : 90;
-            discount = subtotal > 0 ? Math.min(subtotal, bPrice) : 0;
-          } else if (offer.kind === "dumchi_5_deal") {
-            const dItem = findItemByKind("dumchi");
-            const dPrice = dItem ? Number(dItem.price) : 100;
-            discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, dPrice * 5 - 350)) : 0;
-          } else if (offer.kind === "boti_150") {
-            const botiItem = findItemByKind("boti");
-            const botiPrice = botiItem ? Number(botiItem.price) : 250;
-            discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, botiPrice - 150)) : 0;
-          } else if (offer.kind === "free_boti") {
-            const botiItem = findItemByKind("boti");
-            const botiPrice = botiItem ? Number(botiItem.price) : 250;
-            discount = subtotal > 0 ? Math.min(subtotal, botiPrice) : 0;
-          } else if (offer.kind === "leg_350_bottle") {
-            const legItem = findItemByKind("leg");
-            const bItem = findItemByKind("bottle");
-            const legPrice = legItem ? Number(legItem.price) : 450;
-            const bPrice = bItem ? Number(bItem.price) : 90;
-            discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, legPrice - 350) + bPrice) : 0;
-          }
+          pointsSpent = Number(offer.pointsCost || 0);
+          discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, Number(offer.discountAmount || 0))) : 0;
         }
       }
 
@@ -644,9 +615,11 @@
       wrap.innerHTML = "";
       const cust = getCustomer();
       const userPts = Number(cust ? cust.points || 0 : 0);
+      const activeOffers = appData.offers.filter(o => o.active);
 
-      for (const off of DEFAULT_OFFERS) {
-        const eligible = Boolean(cust) && userPts >= off.pointsCost;
+      for (const off of activeOffers) {
+        const cost = Number(off.pointsCost || 0);
+        const eligible = Boolean(cust) && userPts >= cost;
         const selected = appData.selectedOfferId === off.id;
 
         const btn = document.createElement("button");
@@ -655,10 +628,10 @@
         btn.disabled = !eligible;
         btn.innerHTML = `
           <div class="offer-top">
-            <span>${off.title}</span>
-            <span class="offer-pts">${off.pointsCost} pts</span>
+            <span>${off.title} (Off Rs. ${off.discountAmount})</span>
+            <span class="offer-pts">${cost} pts</span>
           </div>
-          <div class="muted">${!cust ? "Lock your number first" : eligible ? (selected ? "Applied to order (tap to remove)" : "Available to redeem") : `Need ${off.pointsCost - userPts} more pts`}</div>
+          <div class="muted">${!cust ? "Pehle number lock karein" : eligible ? (selected ? "Applied (tap to remove)" : "Use kar sakte hain") : `${cost - userPts} pts aur chahiye`}</div>
         `;
 
         btn.addEventListener("click", () => {
@@ -715,10 +688,10 @@
 
         const prBtn = document.createElement("button");
         prBtn.type = "button";
-        prBtn.className = "btn";
+        prBtn.className = "btn btn-gold";
         prBtn.textContent = "Edit Price";
         prBtn.addEventListener("click", () => {
-          const val = prompt(`New price for ${it.name}:`, String(it.price));
+          const val = prompt(`${it.name} ki nayi price likhein:`, String(it.price));
           if (val === null) return;
           const n = Number(val);
           if (!Number.isFinite(n) || n <= 0) return;
@@ -732,7 +705,7 @@
         imBtn.className = "btn";
         imBtn.textContent = "Edit Image";
         imBtn.addEventListener("click", () => {
-          const val = prompt(`Image file or URL for ${it.name}:`, it.image || "");
+          const val = prompt(`${it.name} ki image file ya URL likhein:`, it.image || "");
           if (val === null) return;
           it.image = val.trim();
           saveData();
@@ -756,10 +729,64 @@
         itemsWrap.appendChild(card);
       }
 
+      // Offers Editor in Staff Panel
+      const offWrap = document.getElementById("staffOffersEditor");
+      offWrap.innerHTML = "";
+      for (const off of appData.offers) {
+        const box = document.createElement("div");
+        box.className = "list-row";
+        box.innerHTML = `
+          <div><strong>${off.title}</strong></div>
+          <div class="muted">Points: <strong>${off.pointsCost}</strong> • Discount: <strong>Rs. ${off.discountAmount}</strong> • ${off.active ? "Active" : "Off"}</div>
+        `;
+
+        const btns = document.createElement("div");
+        btns.className = "btn-row";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-gold";
+        editBtn.textContent = "Edit Offer";
+        editBtn.addEventListener("click", () => {
+          const newTitle = prompt("Offer title likhein:", off.title);
+          if (newTitle === null || !newTitle.trim()) return;
+          const newPts = prompt("Points required likhein:", String(off.pointsCost));
+          if (newPts === null) return;
+          const newDisc = prompt("Discount amount (Rs.) likhein:", String(off.discountAmount));
+          if (newDisc === null) return;
+
+          const ptsNum = Number(newPts);
+          const discNum = Number(newDisc);
+          if (!Number.isFinite(ptsNum) || ptsNum < 0 || !Number.isFinite(discNum) || discNum < 0) return;
+
+          off.title = newTitle.trim();
+          off.pointsCost = Math.round(ptsNum);
+          off.discountAmount = Math.round(discNum);
+          saveData();
+          render();
+        });
+
+        const togBtn = document.createElement("button");
+        togBtn.type = "button";
+        togBtn.className = "btn";
+        togBtn.textContent = off.active ? "Turn Off" : "Turn On";
+        togBtn.addEventListener("click", () => {
+          off.active = !off.active;
+          if (!off.active && appData.selectedOfferId === off.id) appData.selectedOfferId = "";
+          saveData();
+          render();
+        });
+
+        btns.append(editBtn, togBtn);
+        box.appendChild(btns);
+        offWrap.appendChild(box);
+      }
+
+      // Redemptions Log
       const logWrap = document.getElementById("redemptionsLogList");
       logWrap.innerHTML = "";
       if (!appData.redemptions.length) {
-        logWrap.innerHTML = `<div class="muted" style="margin-top:8px;">No points redeemed yet.</div>`;
+        logWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi tak kisi ne points use nahi kiye.</div>`;
       } else {
         for (const rec of appData.redemptions.slice().reverse()) {
           const div = document.createElement("div");
@@ -772,11 +799,12 @@
         }
       }
 
+      // Customers Monitor
       const custWrap = document.getElementById("customersMonitorList");
       custWrap.innerHTML = "";
       const keys = Object.keys(appData.customers);
       if (!keys.length) {
-        custWrap.innerHTML = `<div class="muted" style="margin-top:8px;">No customer profiles saved yet.</div>`;
+        custWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi koi customer number save nahi hua.</div>`;
       } else {
         for (const k of keys) {
           const c = appData.customers[k];
@@ -876,7 +904,7 @@
       const msg = document.getElementById("numMsg");
 
       if (phone.length < 10) {
-        msg.textContent = "Enter a valid mobile number (at least 10 digits).";
+        msg.textContent = "Kam az kam 10 digits ka valid number likhein.";
         msg.classList.remove("hidden");
         return;
       }
@@ -915,28 +943,28 @@
 
       const cust = getCustomer();
       if (!cust) {
-        errEl.textContent = "Please save & lock your mobile number first.";
+        errEl.textContent = "Pehle apna mobile number save aur lock karein.";
         errEl.classList.remove("hidden");
         return;
       }
 
       const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, lines, offer } = evaluateOrder();
       if (totalQty === 0) {
-        errEl.textContent = "Please add at least one item before sending order.";
+        errEl.textContent = "Order bhejne se pehle kam az kam ek item add karein.";
         errEl.classList.remove("hidden");
         return;
       }
 
-      const wa = cleanPhone(appData.whatsappNumber);
-      if (wa.length < 8) {
-        errEl.textContent = "WhatsApp number is not set in Staff Panel.";
+      const wa = normalizeWaNumber(appData.whatsappNumber);
+      if (wa.length < 10) {
+        errEl.textContent = "WhatsApp number sahi set nahi hai.";
         errEl.classList.remove("hidden");
         return;
       }
 
       const currentPts = Number(cust.points || 0);
       if (pointsSpent > 0 && currentPts < pointsSpent) {
-        errEl.textContent = "Not enough points for this deal.";
+        errEl.textContent = "Is offer ke liye points kam hain.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -961,17 +989,17 @@
 
       const note = document.getElementById("noteInput").value.trim();
       const msgLines = [
-        "*👑 Royal Bite — New Order*",
+        "*👑 Bite — New Order*",
         `Customer: ${cust.name || "Guest"} (${cust.phone})`,
         ...lines,
         `Subtotal: ${subtotal}`,
         ...(offer ? [`Points Redeemed: ${pointsSpent} pts (${offer.title})`, `Discount: -${discount}`] : []),
         `*Total: ${finalTotal}*`,
-        `Earned Points: +${earnedPoints} (New Balance: ${cust.points} pts)`
+        `Earned Points: +${earnedPoints} (Balance: ${cust.points} pts)`
       ];
       if (note) msgLines.push(`Note: ${note}`);
 
-      okEl.textContent = `Order ready! Earned +${earnedPoints} pts. Opening WhatsApp...`;
+      okEl.textContent = `Order save ho gaya (+${earnedPoints} pts). WhatsApp khul raha hai...`;
       okEl.classList.remove("hidden");
 
       const url = `https://wa.me/${wa}?text=${encodeURIComponent(msgLines.join("\n"))}`;
@@ -997,24 +1025,24 @@
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      const wa = cleanPhone(document.getElementById("waNumberInput").value);
+      const wa = normalizeWaNumber(document.getElementById("waNumberInput").value);
       const bg = document.getElementById("bgInput").value.trim();
       const ok = document.getElementById("settingsOk");
 
-      if (wa.length >= 8) appData.whatsappNumber = wa;
+      appData.whatsappNumber = wa;
       if (bg) appData.bgImage = bg;
       saveData();
       render();
-      ok.textContent = "Settings saved.";
+      ok.textContent = `Saved (${appData.whatsappNumber}).`;
       ok.classList.remove("hidden");
-      setTimeout(() => ok.classList.add("hidden"), 2000);
+      setTimeout(() => ok.classList.add("hidden"), 2500);
     });
 
     document.getElementById("updatePinBtn").addEventListener("click", () => {
       const nextPin = document.getElementById("newPinInput").value.trim();
       const msg = document.getElementById("pinMsg");
       if (nextPin.length < 4) {
-        msg.textContent = "PIN / password must be at least 4 characters.";
+        msg.textContent = "PIN / password kam az kam 4 characters ka ho.";
         msg.className = "err";
         msg.classList.remove("hidden");
         return;
@@ -1022,10 +1050,10 @@
       appData.staffPin = nextPin;
       document.getElementById("newPinInput").value = "";
       saveData();
-      msg.textContent = "Staff PIN / password updated!";
+      msg.textContent = "Staff PIN / password update ho gaya!";
       msg.className = "ok";
       msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2000);
+      setTimeout(() => msg.classList.add("hidden"), 2500);
     });
 
     document.getElementById("addItemBtn").addEventListener("click", () => {
@@ -1034,7 +1062,7 @@
       const image = document.getElementById("addImgInput").value.trim();
 
       if (!name || !Number.isFinite(price) || price <= 0) {
-        alert("Enter valid item name and price.");
+        alert("Sahi item name aur price likhein.");
         return;
       }
 
