@@ -7,10 +7,10 @@
   <title>Royal Bite — Order & Rewards</title>
   <style>
     :root {
-      --bg-img: url("royal-bite-bg.jpg");
-      --overlay: rgba(10, 10, 10, 0.56);
+      --bg-img: url("royal-bg.jpg"), url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='22%25' cy='20%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23382208'/%3E%3Cstop offset='55%25' stop-color='%23141414'/%3E%3Cstop offset='100%25' stop-color='%23090909'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='82%25' cy='78%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1208'/%3E%3Cstop offset='100%25' stop-color='%23090909' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g1)'/%3E%3Crect width='1200' height='800' fill='url(%23g2)'/%3E%3Ccircle cx='240' cy='180' r='160' fill='%23f59e0b' fill-opacity='0.06'/%3E%3Ccircle cx='940' cy='620' r='210' fill='%23ef4444' fill-opacity='0.05'/%3E%3C/svg%3E");
+      --overlay: rgba(10, 10, 10, 0.48);
       --glass: rgba(18, 18, 18, 0.54);
-      --glass-dark: rgba(24, 24, 24, 0.86);
+      --glass-dark: rgba(24, 24, 24, 0.88);
       --border: rgba(255, 255, 255, 0.16);
       --accent-border: rgba(245, 158, 11, 0.65);
       --text: #ffffff;
@@ -22,18 +22,18 @@
     }
 
     body[data-theme="bbq-crimson"] {
-      --overlay: rgba(18, 6, 6, 0.62);
+      --overlay: rgba(18, 6, 6, 0.54);
       --glass: rgba(34, 12, 12, 0.58);
-      --glass-dark: rgba(46, 16, 16, 0.88);
+      --glass-dark: rgba(46, 16, 16, 0.90);
       --accent-border: rgba(239, 68, 68, 0.7);
       --accent: #ef4444;
       --accent-soft: rgba(239, 68, 68, 0.24);
     }
 
     body[data-theme="mono-pro"] {
-      --overlay: rgba(8, 8, 8, 0.65);
+      --overlay: rgba(8, 8, 8, 0.58);
       --glass: rgba(18, 18, 18, 0.58);
-      --glass-dark: rgba(26, 26, 26, 0.88);
+      --glass-dark: rgba(26, 26, 26, 0.90);
       --accent-border: rgba(255, 255, 255, 0.5);
       --accent: #ffffff;
       --accent-soft: rgba(255, 255, 255, 0.18);
@@ -47,8 +47,7 @@
       background-color: #0b0b0b;
       background-image:
         linear-gradient(var(--overlay), var(--overlay)),
-        var(--bg-img),
-        radial-gradient(circle at top left, rgba(245, 158, 11, 0.22), transparent 60%);
+        var(--bg-img);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -59,11 +58,11 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(10, 10, 10, 0.80);
+      background: rgba(10, 10, 10, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -118,7 +117,7 @@
       color: #fecaca;
     }
 
-    .container { max-width: 720px; margin: 14px auto; padding: 0 14px; }
+    .container { max-width: 760px; margin: 16px auto; padding: 0 16px; }
 
     .card {
       background: var(--glass);
@@ -273,7 +272,7 @@
 </head>
 <body data-theme="royal-gold">
   <header>
-    <div class="brand-title">&#128081; Bite</div>
+    <div class="brand-title">&#128081; Royal Bite</div>
     <button class="btn" id="toggleViewBtn" type="button">Staff Panel</button>
   </header>
 
@@ -418,7 +417,7 @@
       </select>
 
       <label for="bgInput">Background Image File / URL</label>
-      <input id="bgInput" type="text" placeholder="royal-bite-bg.jpg or https://..." />
+      <input id="bgInput" type="text" placeholder="royal-bg.jpg or https://..." />
 
       <button class="btn btn-accent" id="saveThemeBtn" type="button" style="margin-top:8px;">Apply &amp; Save Theme</button>
       <div id="themeOk" class="ok hidden"></div>
@@ -508,8 +507,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_new_v1";
-    const DEFAULT_BG = "royal-bite-bg.jpg";
+    const STORAGE_KEY = "royal_bite_app_v13";
+    const DEFAULT_BG = "royal-bg.jpg";
+    const FALLBACK_BG_SVG = "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='22%25' cy='20%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23382208'/%3E%3Cstop offset='55%25' stop-color='%23141414'/%3E%3Cstop offset='100%25' stop-color='%23090909'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='82%25' cy='78%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1208'/%3E%3Cstop offset='100%25' stop-color='%23090909' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g1)'/%3E%3Crect width='1200' height='800' fill='url(%23g2)'/%3E%3Ccircle cx='240' cy='180' r='160' fill='%23f59e0b' fill-opacity='0.06'/%3E%3Ccircle cx='940' cy='620' r='210' fill='%23ef4444' fill-opacity='0.05'/%3E%3C/svg%3E\")";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="66" text-anchor="middle" fill="#f59e0b" font-size="18" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -615,8 +615,8 @@
 
     function applyVisualTheme() {
       document.body.setAttribute("data-theme", normalizeTheme(appData.theme));
-      const bg = appData.bgImage || DEFAULT_BG;
-      document.documentElement.style.setProperty("--bg-img", `url("${bg.replace(/"/g, "")}")`);
+      const bg = (appData.bgImage || DEFAULT_BG).replace(/"/g, "");
+      document.documentElement.style.setProperty("--bg-img", `url("${bg}"), ${FALLBACK_BG_SVG}`);
     }
 
     function recomputeCustomerPoints(phone) {
@@ -1230,7 +1230,7 @@
       okEl.classList.remove("hidden");
 
       const msgLines = [
-        "*Bite — New Order*",
+        "*Royal Bite — New Order*",
         `Order ID: ${orderRecord.id}`,
         `Customer: ${cust.name || "Guest"} (${cust.phone})`,
         ...(cust.dob ? [`DOB: ${cust.dob}`] : []),
