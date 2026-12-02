@@ -149,7 +149,7 @@
     .qty-num { min-width: 22px; text-align: center; font-weight: 900; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       margin-top: 5px;
       padding: 10px 12px;
@@ -252,7 +252,7 @@
         <div class="card-title">Customer Number (One-Time)</div>
         <span class="muted" id="lockBadge">Not Locked</span>
       </div>
-      <p class="muted">Points tab count honge jab staff order confirm karega.</p>
+      <p class="muted">Har 500 par +1 point khud add hoga; offer use karne par points khud less honge.</p>
 
       <div id="setupNumberBox">
         <label for="phoneInput">Mobile Number (e.g. 03017510228)</label>
@@ -274,11 +274,11 @@
         <div class="stats">
           <div class="stat">
             <div class="stat-v" id="ptsBalanceText">0</div>
-            <div class="stat-l">Confirmed Points</div>
+            <div class="stat-l">Auto Points</div>
           </div>
           <div class="stat">
             <div class="stat-v" id="earnPtsText">+0</div>
-            <div class="stat-l">Est. (500 = 1 Pt)</div>
+            <div class="stat-l">500 = 1 Pt</div>
           </div>
           <div class="stat">
             <div class="stat-v" id="ordersCountText">0</div>
@@ -293,7 +293,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Points Rewards &amp; Deals</div>
+        <div class="card-title">Points Offers (Auto Less On Use)</div>
         <span class="muted">Tap to apply / remove</span>
       </div>
       <div class="offers-grid" id="offersList"></div>
@@ -306,7 +306,7 @@
 
       <div id="orderErr" class="err hidden"></div>
       <div id="orderOk" class="ok hidden"></div>
-      <button class="btn-primary" id="sendOrderBtn" type="button" style="margin-top:10px;">Submit Order (Pending Confirmation)</button>
+      <button class="btn-primary" id="sendOrderBtn" type="button" style="margin-top:10px;">Submit Order</button>
     </div>
   </main>
 
@@ -323,22 +323,22 @@
   <section class="container hidden" id="staffPanelView">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Orders Queue (Confirm / Reject)</div>
+        <div class="card-title">Orders Queue (Auto Points Engine)</div>
         <button class="btn" id="lockPanelBtn" type="button">Lock</button>
       </div>
-      <p class="muted">Confirm karne par points count honge. Reject karne par points auto-reverse honge.</p>
+      <p class="muted">Confirm par har 500 = +1 point aur used points less honge. Reject par auto-reverse hoga. Points manual edit lock hain.</p>
       <div id="ordersQueueList"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Points Reward Rules (Kitne Points Par Kya)</div>
+      <div class="card-title">Points Reward Rules</div>
       <label for="ruleTitleInput">Reward / Deal Name</label>
       <input id="ruleTitleInput" type="text" placeholder="e.g. 5 Dumchi Special Deal" />
 
-      <label for="rulePtsInput">Points Required</label>
+      <label for="rulePtsInput">Points Used (Less)</label>
       <input id="rulePtsInput" type="number" min="0" step="1" placeholder="30" />
 
-      <label for="ruleDiscInput">Discount / Free Value (Rs.)</label>
+      <label for="ruleDiscInput">Discount Amount (Rs.)</label>
       <input id="ruleDiscInput" type="number" min="0" step="1" placeholder="50" />
 
       <button class="btn btn-gold" id="addRuleBtn" type="button" style="margin-top:8px;">Add Reward Rule</button>
@@ -346,14 +346,14 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Shop &amp; Companion App Webhook</div>
+      <div class="card-title">Shop &amp; Companion App Settings</div>
       <label for="waNumberInput">Receiving WhatsApp Number</label>
       <input id="waNumberInput" type="tel" placeholder="03017510228" />
 
       <label for="bgInput">Background Image File / URL</label>
       <input id="bgInput" type="text" placeholder="bbq-bg.jpg or https://..." />
 
-      <label for="webhookUrlInput">Other App Webhook / Alert URL (Optional HTTPS)</label>
+      <label for="webhookUrlInput">Other App Webhook URL (Optional HTTPS)</label>
       <input id="webhookUrlInput" type="url" placeholder="https://your-other-app.example/order-alert" />
 
       <button class="btn btn-gold" id="saveSettingsBtn" type="button" style="margin-top:8px;">Save Settings</button>
@@ -385,9 +385,8 @@
     <div id="staffItemsList"></div>
 
     <div class="card">
-      <div class="card-title">Customers Points View (Read-Only / Locked)</div>
-      <p class="muted">Staff points mein manual editing band hai; points sirf order confirm ya reject se update honge.</p>
-      <div id="customersReadOnlyList"></div>
+      <div class="card-title">Customers Points Ledger (Strict Auto — No Manual Edit)</div>
+      <div id="customersLedgerList"></div>
     </div>
   </section>
 
@@ -400,7 +399,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v4";
+    const STORAGE_KEY = "royal_bite_app_v5";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="54" text-anchor="middle" fill="#f59e0b" font-size="22">&#128081;</text><text x="60" y="78" text-anchor="middle" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -480,6 +479,32 @@
       } catch {}
     }
 
+    // Strict automatic points engine:
+    // - Every 500 of order total earns +1 point automatically
+    // - Used points in offer are automatically deducted (less)
+    // - Rejecting a settled order automatically reverses earned & deducted points
+    function recomputeCustomerPoints(phone) {
+      const cust = appData.customers[phone];
+      if (!cust) return;
+
+      let balance = 0;
+      let confirmedCount = 0;
+
+      for (const ord of appData.orders) {
+        if (ord.phone !== phone) continue;
+        if (ord.status === "confirmed") {
+          const spent = Math.max(0, Number(ord.pointsSpent || 0));
+          const earned = Math.floor(Math.max(0, Number(ord.finalTotal || 0)) / 500);
+          ord.earnedPoints = earned;
+          balance = Math.max(0, balance - spent + earned);
+          confirmedCount += 1;
+        }
+      }
+
+      cust.points = balance;
+      cust.ordersCount = confirmedCount;
+    }
+
     function applyBg() {
       const bg = appData.bgImage || "bbq-bg.jpg";
       document.documentElement.style.setProperty("--bg-img", `url("${bg.replace(/"/g, "")}")`);
@@ -549,24 +574,14 @@
     function confirmOrder(orderId) {
       const ord = appData.orders.find(o => o.id === orderId);
       if (!ord || ord.status === "confirmed") return;
-
       const cust = appData.customers[ord.phone];
       if (!cust) return;
-
-      const spent = Number(ord.pointsSpent || 0);
-      const earned = Number(ord.earnedPoints || 0);
-
-      if (!ord.pointsSettled) {
-        if (spent > Number(cust.points || 0)) {
-          alert("Customer ke paas offer ke liye kaafi points nahi hain.");
-          return;
-        }
-        cust.points = Math.max(0, Number(cust.points || 0) - spent + earned);
-        cust.ordersCount = Number(cust.ordersCount || 0) + 1;
-        ord.pointsSettled = true;
+      if (Number(ord.pointsSpent || 0) > Number(cust.points || 0)) {
+        alert("Customer ke paas is offer ke liye kaafi points nahi hain.");
+        return;
       }
-
       ord.status = "confirmed";
+      recomputeCustomerPoints(ord.phone);
       saveData();
       render();
     }
@@ -574,18 +589,8 @@
     function rejectOrder(orderId) {
       const ord = appData.orders.find(o => o.id === orderId);
       if (!ord || ord.status === "rejected") return;
-
-      const cust = appData.customers[ord.phone];
-      if (cust && ord.pointsSettled) {
-        // Auto-reverse points settled earlier
-        const spent = Number(ord.pointsSpent || 0);
-        const earned = Number(ord.earnedPoints || 0);
-        cust.points = Math.max(0, Number(cust.points || 0) + spent - earned);
-        cust.ordersCount = Math.max(0, Number(cust.ordersCount || 0) - 1);
-        ord.pointsSettled = false;
-      }
-
       ord.status = "rejected";
+      recomputeCustomerPoints(ord.phone);
       saveData();
       render();
     }
@@ -698,7 +703,7 @@
         btn.innerHTML = `
           <div class="offer-top">
             <span>${off.title} (Off Rs. ${off.discountAmount})</span>
-            <span class="offer-pts">${cost} pts</span>
+            <span class="offer-pts">Less ${cost} pts</span>
           </div>
           <div class="muted">${!cust ? "Pehle number lock karein" : eligible ? (selected ? "Applied (tap to remove)" : "Available") : `${cost - userPts} pts aur chahiye`}</div>
         `;
@@ -715,7 +720,7 @@
 
     function renderBar() {
       const { totalQty, finalTotal, offer } = evaluateOrder();
-      document.getElementById("barMeta").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • Offer: ${offer ? `${offer.pointsCost} pts` : "None"}`;
+      document.getElementById("barMeta").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • Offer: ${offer ? `-${offer.pointsCost} pts` : "None"}`;
       document.getElementById("barTotal").textContent = `Total: ${finalTotal}`;
     }
 
@@ -725,7 +730,6 @@
       document.getElementById("bgInput").value = appData.bgImage;
       document.getElementById("webhookUrlInput").value = appData.webhookUrl;
 
-      // Orders Queue
       const qWrap = document.getElementById("ordersQueueList");
       qWrap.innerHTML = "";
       if (!appData.orders.length) {
@@ -741,7 +745,7 @@
               <span class="status-pill ${stClass}">${ord.status.toUpperCase()}</span>
             </div>
             <div class="muted">${ord.itemsText}</div>
-            <div class="muted">Total: Rs. ${ord.finalTotal} • Earn: +${ord.earnedPoints} pts • Spend: ${ord.pointsSpent} pts</div>
+            <div class="muted">Total: Rs. ${ord.finalTotal} • Auto Earn: +${ord.earnedPoints} pts • Auto Less: -${ord.pointsSpent} pts</div>
           `;
 
           const btns = document.createElement("div");
@@ -757,7 +761,7 @@
           const rejBtn = document.createElement("button");
           rejBtn.type = "button";
           rejBtn.className = "btn btn-danger";
-          rejBtn.textContent = "Reject & Reverse";
+          rejBtn.textContent = "Reject & Auto-Reverse";
           rejBtn.disabled = ord.status === "rejected";
           rejBtn.addEventListener("click", () => rejectOrder(ord.id));
 
@@ -767,7 +771,6 @@
         }
       }
 
-      // Reward Rules Editor
       const rWrap = document.getElementById("rulesEditorList");
       rWrap.innerHTML = "";
       for (const off of appData.offers) {
@@ -775,7 +778,7 @@
         box.className = "list-row";
         box.innerHTML = `
           <div><strong>${off.title}</strong></div>
-          <div class="muted">Points: <strong>${off.pointsCost}</strong> • Off: <strong>Rs. ${off.discountAmount}</strong> • ${off.active ? "Active" : "Off"}</div>
+          <div class="muted">Points Less: <strong>${off.pointsCost}</strong> • Off: <strong>Rs. ${off.discountAmount}</strong> • ${off.active ? "Active" : "Off"}</div>
         `;
         const btns = document.createElement("div");
         btns.className = "btn-row";
@@ -787,7 +790,7 @@
         editBtn.addEventListener("click", () => {
           const t = prompt("Reward title:", off.title);
           if (t === null || !t.trim()) return;
-          const p = prompt("Points required:", String(off.pointsCost));
+          const p = prompt("Points less:", String(off.pointsCost));
           if (p === null) return;
           const d = prompt("Discount Rs.:", String(off.discountAmount));
           if (d === null) return;
@@ -816,7 +819,6 @@
         rWrap.appendChild(box);
       }
 
-      // Items
       const itemsWrap = document.getElementById("staffItemsList");
       itemsWrap.innerHTML = "";
       for (const it of appData.items) {
@@ -866,20 +868,20 @@
         itemsWrap.appendChild(card);
       }
 
-      // Read-only customers list (no manual point editing)
-      const cWrap = document.getElementById("customersReadOnlyList");
+      const cWrap = document.getElementById("customersLedgerList");
       cWrap.innerHTML = "";
       const phones = Object.keys(appData.customers);
       if (!phones.length) {
         cWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi koi customer record nahi hai.</div>`;
       } else {
         for (const ph of phones) {
+          recomputeCustomerPoints(ph);
           const c = appData.customers[ph];
           const div = document.createElement("div");
           div.className = "list-row";
           div.innerHTML = `
             <div><strong>${c.phone}</strong> ${c.name ? `• ${c.name}` : ""}</div>
-            <div class="muted">Points: <strong>${c.points || 0}</strong> • Confirmed Orders: ${c.ordersCount || 0} (Locked)</div>
+            <div class="muted">Auto Points: <strong>${c.points || 0}</strong> • Confirmed Orders: ${c.ordersCount || 0} (No Manual Edit)</div>
           `;
           cWrap.appendChild(div);
         }
@@ -945,6 +947,7 @@
         appData.customers[phone].name = name;
       }
       appData.activePhone = phone;
+      recomputeCustomerPoints(phone);
       saveData();
       render();
     });
@@ -1000,7 +1003,6 @@
         offerTitle: offer ? offer.title : "",
         note,
         status: "pending",
-        pointsSettled: false,
         createdAt: new Date().toLocaleString()
       };
 
@@ -1011,16 +1013,16 @@
       render();
       notifyCompanionApp(orderRecord);
 
-      okEl.textContent = "Order Staff Panel par Pending mein aa gaya. Staff confirm karega to points count honge.";
+      okEl.textContent = "Order submit ho gaya. Confirm hone par points khud add/less honge.";
       okEl.classList.remove("hidden");
 
       const msgLines = [
-        "*👑 Bite — New Order (Pending)*",
+        "*👑 Bite — New Order*",
         `Order ID: ${orderRecord.id}`,
         `Customer: ${cust.name || "Guest"} (${cust.phone})`,
         ...lines,
         `Total: ${finalTotal}`,
-        `Est. Points on Confirm: +${earnedPoints} (Spend: ${pointsSpent})`
+        `500 = 1 Pt Earn: +${earnedPoints} | Offer Less: -${pointsSpent} pts`
       ];
       if (note) msgLines.push(`Note: ${note}`);
 
