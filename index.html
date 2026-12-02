@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0d0d0d" />
-  <title>👑 Bite — Order & Rewards</title>
+  <title>👑 Royal Bite — Order & Rewards</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg-img: url("bbq-bg.jpg");
-      --overlay: rgba(10, 10, 10, 0.84);
-      --glass: rgba(20, 20, 20, 0.74);
-      --glass-dark: rgba(28, 28, 28, 0.92);
-      --border: rgba(255, 255, 255, 0.16);
+      /* --- BACKGROUND IMAGE SETUP --- */
+      /* GitHub par upload ki gayi aapki image ka direct link yahan paste karein.
+         Humne ek placeholder diya hai, isay apni image ke link se badal dein. */
+      --bg-img: url("https://your-github-username.github.io/royal-bite-app/your-bday-image.jpg");
+      
+      /* --- END BACKGROUND IMAGE SETUP --- */
+      --overlay: rgba(10, 10, 10, 0.76);
+      --glass: rgba(20, 20, 20, 0.68);
+      --glass-dark: rgba(28, 28, 28, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
       --gold-border: rgba(245, 158, 11, 0.55);
       --text: #ffffff;
       --muted: #b3b3b3;
@@ -27,41 +32,46 @@
       min-height: 100vh;
       color: var(--text);
       background-color: #0b0b0b;
+      /* --- BACKGROUND IMAGE LAYER --- */
       background-image:
-        linear-gradient(var(--overlay), var(--overlay)),
-        var(--bg-img),
-        radial-gradient(circle at top, rgba(245, 158, 11, 0.14), transparent 65%);
+        linear-gradient(var(--overlay), var(--overlay)), /* Dark Overlay for Text Visibility */
+        var(--bg-img); /* Your uploaded image */
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       padding-bottom: 120px;
     }
 
+    /* --- HEADER & LOGO --- */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(10, 10, 10, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 10, 0.8); /* Semi-transparent header */
+      backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      min-height: 60px;
     }
 
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .crown { font-size: 21px; line-height: 1; color: var(--gold); }
-    .brand-title { font-size: 20px; font-weight: 900; color: #ffffff; }
-    .brand-title span { color: var(--gold); }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+    
+    .brand-top { display: flex; align-items: center; gap: 6px; }
+    .crown { font-size: 18px; color: var(--gold); margin-top: -2px; }
+    .brand-title { font-size: 17px; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;}
+    
+    .brand-urdu { font-size: 16px; font-weight: 700; color: var(--gold); margin-top: -2px; font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif; }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--glass-dark);
       color: #ffffff;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -100,8 +110,8 @@
 
     .card {
       background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px); /* More blur on cards for better readability */
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
@@ -124,7 +134,7 @@
       padding: 9px 12px;
       border-radius: 12px;
       border: 1px solid var(--gold-border);
-      background: rgba(245, 158, 11, 0.14);
+      background: rgba(245, 158, 11, 0.18);
       color: #fde68a;
       font-size: 12px;
       font-weight: 700;
@@ -204,7 +214,7 @@
     }
     .offer-btn.selected {
       border-color: var(--gold-border);
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.3);
     }
     .offer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 13px; }
@@ -247,12 +257,17 @@
     .ok { color: var(--green); font-size: 12px; font-weight: 700; margin-top: 8px; }
     .hidden { display: none !important; }
   </style>
+  <!-- Import Urdu Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
     <div class="brand">
-      <span class="crown" aria-hidden="true">&#128081;</span>
-      <div class="brand-title"><span>Bite</span></div>
+      <div class="brand-top">
+        <span class="crown" aria-hidden="true">&#128081;</span>
+        <div class="brand-title"><span>Royal Bite</span></div>
+      </div>
+      <div class="brand-urdu">رائل بائٹ</div>
     </div>
     <button class="btn" id="toggleViewBtn" type="button">Staff Panel</button>
   </header>
@@ -276,7 +291,7 @@
         <input id="dobInput" type="date" />
 
         <div class="bday-banner">
-          Aapko aapke birthday par 25% se 30% tak off milega.
+          Aapko aapke birthday par 25% से 30% tak off milega.
         </div>
 
         <button class="btn btn-gold" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Profile</button>
@@ -433,7 +448,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_bite_app_v6";
+    const STORAGE_KEY = "royal_bite_app_v7";
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="54" text-anchor="middle" fill="#f59e0b" font-size="22">&#128081;</text><text x="60" y="78" text-anchor="middle" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
     );
@@ -550,11 +565,6 @@
 
       cust.points = balance;
       cust.ordersCount = confirmedCount;
-    }
-
-    function applyBg() {
-      const bg = appData.bgImage || "bbq-bg.jpg";
-      document.documentElement.style.setProperty("--bg-img", `url("${bg.replace(/"/g, "")}")`);
     }
 
     function getCustomer() {
@@ -763,7 +773,6 @@
       const isBday = Boolean(cust && isBirthdayToday(cust.dob));
       const pct = clampBdayPercent(appData.birthdayPercent);
 
-      // Birthday 25% - 30% Off option
       const bdayBtn = document.createElement("button");
       bdayBtn.type = "button";
       const bdaySelected = appData.selectedOfferId === "bday-special";
@@ -784,7 +793,6 @@
       });
       wrap.appendChild(bdayBtn);
 
-      // Points offers
       for (const off of appData.offers.filter(o => o.active)) {
         const cost = Number(off.pointsCost || 0);
         const eligible = Boolean(cust) && userPts >= cost;
@@ -1011,7 +1019,6 @@
     }
 
     function render() {
-      applyBg();
       renderViews();
       renderCustomerBox();
       renderMenu();
@@ -1127,7 +1134,7 @@
       okEl.classList.remove("hidden");
 
       const msgLines = [
-        "*👑 Bite — New Order*",
+        "*👑 Royal Bite — New Order*",
         `Order ID: ${orderRecord.id}`,
         `Customer: ${cust.name || "Guest"} (${cust.phone})`,
         ...(cust.dob ? [`DOB: ${cust.dob}`] : []),
